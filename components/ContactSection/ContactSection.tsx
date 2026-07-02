@@ -67,7 +67,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="relative flex min-h-screen w-full bg-black selection:bg-white/30 p-2 lg:h-screen lg:overflow-hidden lg:p-4 z-20">
+    <section className="relative flex min-h-[100dvh] w-full bg-black selection:bg-white/30 p-2 lg:h-[100dvh] lg:overflow-hidden lg:p-4 z-20">
       <div className="flex w-full h-full gap-4 relative">
         
         {/* Left Column: Hero Video & Agency Quote */}
@@ -127,7 +127,7 @@ export default function ContactSection() {
         </div>
 
         {/* Right Column: Contact Us Form Container */}
-        <div className="flex-1 flex flex-col items-center justify-between py-12 lg:py-8 px-4 sm:px-12 lg:px-16 xl:px-24 overflow-y-auto lg:overflow-hidden h-full">
+        <div className="flex-1 flex flex-col items-center justify-start lg:justify-between pt-28 pb-8 lg:py-8 px-6 sm:px-12 lg:px-16 xl:px-24 overflow-y-auto lg:overflow-hidden h-full">
           <div className="hidden lg:block" />
 
           <motion.div 
@@ -135,7 +135,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-full max-w-xl space-y-8"
+            className="w-full max-w-xl space-y-6 lg:space-y-8"
           >
             <div>
               <h2 className="text-3xl font-medium tracking-tight text-white font-sans">Contact Us</h2>
@@ -181,7 +181,7 @@ export default function ContactSection() {
             </form>
           </motion.div>
 
-          <div className="w-full max-w-xl pt-8 mt-12 border-t border-white/10 flex flex-col gap-3">
+          <div className="w-full max-w-xl pt-8 mt-auto lg:mt-12 border-t border-white/10 flex flex-col gap-3">
             <span className="text-[10px] uppercase tracking-widest text-white/30 font-medium font-sans">
               Our Team
             </span>

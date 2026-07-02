@@ -204,7 +204,7 @@ export default function LogoIntro() {
         
         <div 
           id="contact-panel" 
-          className="w-full h-screen fixed inset-0 z-30 pointer-events-none overflow-hidden"
+          className="w-full h-[100dvh] fixed inset-0 z-30 pointer-events-none overflow-hidden"
           style={{ 
             clipPath: "circle(0px at 50% 100%)",
             WebkitClipPath: "circle(0px at 50% 100%)"

@@ -42,9 +42,9 @@ function TeamCarousel() {
   const { deviceType } = useResponsive();
   const isMobile = deviceType === 'mobile';
 
-  const containerHeight = isMobile ? 'min-h-[500px]' : 'min-h-[350px] sm:min-h-[450px] md:h-[500px]';
-  const inactiveFlex = isMobile ? 2 : 1;
-  const activeFlex = isMobile ? 3.5 : 4;
+  const containerHeight = isMobile ? 'min-h-[650px]' : 'min-h-[350px] sm:min-h-[450px] md:h-[500px]';
+  const inactiveFlex = 1;
+  const activeFlex = isMobile ? 1 : 4;
 
   return (
     <div className={`w-full flex flex-col md:flex-row gap-4 ${containerHeight} items-stretch select-none mt-12 max-w-[1200px] mx-auto`}>
@@ -65,7 +65,7 @@ function TeamCarousel() {
             style={{
               flexGrow: isActive ? activeFlex : inactiveFlex,
               flexBasis: 0,
-              borderRadius: isActive ? '48px' : (isMobile ? '24px' : '100px'),
+              borderRadius: isMobile ? '32px' : (isActive ? '48px' : '100px'),
               background: isActive 
                 ? 'linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05))' 
                 : 'linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01))',
@@ -77,7 +77,7 @@ function TeamCarousel() {
               className="absolute inset-2 overflow-hidden transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{
                 backgroundColor: member.color,
-                borderRadius: isActive ? '40px' : (isMobile ? '20px' : '9999px')
+                borderRadius: isMobile ? '28px' : (isActive ? '40px' : '9999px')
               }}
             >
               {/* Image inside mask */}
