@@ -62,8 +62,8 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
     const cycles = 3; // Number of wave cycles down the timeline (Left -> Center -> Right -> Center -> Left)
     
     for (let i = 0; i <= steps; i++) {
-      const y = (i / steps) * height;
-      const x = centerX - Math.cos((i / steps) * Math.PI * 2 * cycles) * amplitude;
+      const y = ((i / steps) * height).toFixed(2);
+      const x = (centerX - Math.cos((i / steps) * Math.PI * 2 * cycles) * amplitude).toFixed(2);
       points.push(`${i === 0 ? "M" : "L"} ${x} ${y}`);
     }
     return points.join(" ");

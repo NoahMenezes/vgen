@@ -472,7 +472,7 @@ export default function StormBackground() {
       atmoMat.dispose();
       renderer.dispose();
     };
-  }, []);
+  }, [isMounted, deviceType]);
 
   return <canvas ref={canvasRef} className={styles.scene} />;
 }
