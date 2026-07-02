@@ -8,6 +8,7 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { GammaCorrectionShader } from "three/examples/jsm/shaders/GammaCorrectionShader.js";
 import { CopyShader } from "three/examples/jsm/shaders/CopyShader.js";
+import { useResponsive } from "../../hooks/useResponsive";
 import styles from "./StormBackground.module.css";
 
 // Helper function to convert hex color strings to THREE.Vector3
@@ -50,9 +51,10 @@ const LAYERS = {
 
 export default function StormBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { deviceType, isMounted } = useResponsive();
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    if (!isMounted || !canvasRef.current) return;
 
     const canvas = canvasRef.current;
     let width = window.innerWidth;
@@ -80,7 +82,7 @@ export default function StormBackground() {
     scene.add(camera);
 
     // Main particle cloud Geometry
-    const count = 50000;
+    const count = deviceType === 'mobile' ? 15000 : deviceType === 'tablet' ? 30000 : 50000;
     const radius = 2.5;
     const positions = new Float32Array(count * 3);
     const scales = new Float32Array(count);
@@ -123,9 +125,10 @@ export default function StormBackground() {
     geo.setAttribute("aMix", new THREE.BufferAttribute(mixv, 1));
 
     // Main orb material uniforms
+    const pointSize = deviceType === 'mobile' ? 50 : deviceType === 'tablet' ? 65 : 80;
     const uniforms = {
       uTime: { value: 0 },
-      uSize: { value: CONFIG.pointSize },
+      uSize: { value: pointSize },
       uOpacity: { value: 0 },
       uBlowUp: { value: CONFIG.blowUp },
       uCursor: { value: new THREE.Vector3() },

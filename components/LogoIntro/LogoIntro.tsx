@@ -17,14 +17,11 @@ if (typeof window !== "undefined") {
 export default function LogoIntro() {
   const [isCurtainUp, setIsCurtainUp] = useState(false);
   const [isAtLeft, setIsAtLeft] = useState(false);
-  const [hasMounted, setHasMounted] = useState(false);
+  // Removed hasMounted for immediate SSR SEO parsing
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const mountTimer = setTimeout(() => {
-      setHasMounted(true);
-    }, 0);
-    
+
     // Phase 1: Wait 3 seconds, then slide curtain up and move logo to top center
     const curtainTimer = setTimeout(() => {
       setIsCurtainUp(true);
@@ -36,7 +33,6 @@ export default function LogoIntro() {
     }, 4800);
 
     return () => {
-      clearTimeout(mountTimer);
       clearTimeout(curtainTimer);
       clearTimeout(leftTimer);
     };
@@ -45,15 +41,12 @@ export default function LogoIntro() {
   // Lock scroll during intro, unlock to allow normal scrolling once logo is positioned
   useEffect(() => {
     if (isAtLeft) {
-      document.body.style.overflowY = "auto";
-      document.body.style.overflowX = "hidden";
+      document.body.classList.remove("scroll-locked");
     } else {
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("scroll-locked");
     }
     return () => {
-      document.body.style.overflow = "";
-      document.body.style.overflowX = "";
-      document.body.style.overflowY = "";
+      document.body.classList.remove("scroll-locked");
     };
   }, [isAtLeft]);
 
@@ -116,9 +109,7 @@ export default function LogoIntro() {
   };
 
 
-  if (!hasMounted) {
-    return <div className="min-h-screen bg-[#0a0a0a]" />;
-  }
+
 
   return (
     <div 
@@ -201,32 +192,30 @@ export default function LogoIntro() {
         </div>
       </div>
 
-      {/* Home Section */}
-      <div id="home">
-        <HeroSection isVisible={isAtLeft} />
-      </div>
+      <main>
+        {/* Home Section */}
+        <div id="home">
+          <HeroSection isVisible={isAtLeft} />
+        </div>
 
-      {/* Stacked Sections (Rendered only after intro completes) */}
-      {isAtLeft && (
-        <>
-          <div id="transition-container" className="w-full relative">
-            <AboutSection />
+        {/* Stacked Sections (Always rendered for SEO and rapid hydration) */}
+        <div id="transition-container" className="w-full relative">
+          <AboutSection />
+        </div>
+        
+        <div 
+          id="contact-panel" 
+          className="w-full h-screen fixed inset-0 z-30 pointer-events-none overflow-hidden"
+          style={{ 
+            clipPath: "circle(0px at 50% 100%)",
+            WebkitClipPath: "circle(0px at 50% 100%)"
+          }}
+        >
+          <div className="w-full h-full pointer-events-auto">
+            <ContactSection />
           </div>
-          
-          <div 
-            id="contact-panel" 
-            className="w-full h-screen fixed inset-0 z-30 pointer-events-none overflow-hidden"
-            style={{ 
-              clipPath: "circle(0px at 50% 100%)",
-              WebkitClipPath: "circle(0px at 50% 100%)"
-            }}
-          >
-            <div className="w-full h-full pointer-events-auto">
-              <ContactSection />
-            </div>
-          </div>
-        </>
-      )}
+        </div>
+      </main>
 
     </div>
   );

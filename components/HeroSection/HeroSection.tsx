@@ -206,7 +206,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         className={`${styles.section} ${styles.landingSection}`}
       >
         <div ref={centerBlockRef} className={styles.centerBlock}>
-          <h1 className={styles.title}>Vgen</h1>
+          <h2 className={styles.title}>Vgen</h2>
           <p className={styles.subtitle}>Web · App · AI Agent Services</p>
         </div>
       </section>
