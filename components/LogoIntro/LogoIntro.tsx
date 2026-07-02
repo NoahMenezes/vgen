@@ -14,11 +14,14 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const MOBILE_BREAKPOINT = 768;
+
 export default function LogoIntro() {
   const [isCurtainUp, setIsCurtainUp] = useState(false);
   const [isAtLeft, setIsAtLeft] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const mountTimer = setTimeout(() => {
@@ -42,6 +45,15 @@ export default function LogoIntro() {
     };
   }, []);
 
+  // Track viewport width — the pinned/clip-path reveal below only applies on desktop;
+  // mobile gets a plain, normally-flowing contact-panel (see markup further down)
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < MOBILE_BREAKPOINT);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   // Lock scroll during intro, unlock to allow normal scrolling once logo is positioned
   useEffect(() => {
     if (isAtLeft) {
@@ -57,9 +69,9 @@ export default function LogoIntro() {
     };
   }, [isAtLeft]);
 
-  // Ball reveal scroll animation between About and Contact sections
+  // Ball reveal scroll animation between About and Contact sections (desktop only)
   useEffect(() => {
-    if (!isAtLeft) return;
+    if (!isAtLeft || isMobile) return;
 
     const container = document.getElementById("transition-container");
     const contactPanel = document.getElementById("contact-panel");
@@ -95,7 +107,8 @@ export default function LogoIntro() {
     return () => {
       ctx.revert();
     };
-  }, [isAtLeft]);
+    
+  }, [isAtLeft, isMobile]);
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -212,19 +225,22 @@ export default function LogoIntro() {
           <div id="transition-container" className="w-full relative">
             <AboutSection />
           </div>
-          
-          <div 
-            id="contact-panel" 
-            className="w-full h-screen fixed inset-0 z-30 pointer-events-none overflow-hidden"
-            style={{ 
-              clipPath: "circle(0px at 50% 100%)",
-              WebkitClipPath: "circle(0px at 50% 100%)"
-            }}
-          >
-            <div className="w-full h-full pointer-events-auto">
-              <ContactSection />
-            </div>
-          </div>
+   {!isMobile && (
+  <div
+    id="contact-panel"
+    className="fixed inset-0 h-screen w-full z-30 pointer-events-none overflow-hidden"
+    style={{
+      clipPath: "circle(0px at 50% 100%)",
+    }}
+  >
+    <div className="w-full h-full pointer-events-auto">
+      <ContactSection />
+    </div>
+  </div>
+)}
+{isMobile && (
+  <ContactSection />
+)}
         </>
       )}
 
