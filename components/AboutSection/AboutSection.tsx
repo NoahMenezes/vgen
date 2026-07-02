@@ -115,7 +115,7 @@ export default function AboutSection() {
                 index === 1 ? styles.card2 :
                 styles.card3;
               
-              const stickyTop = `${80 + index * 40}px`;
+              const stickyTop = `${40 + index * 20}px`;
               
               return (
                 <div 

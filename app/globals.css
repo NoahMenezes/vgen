@@ -9,7 +9,7 @@ html {
   --background: #0a0a0a;
   --foreground: #ffffff;
   --logo-offset: clamp(20px, 4vw, 40px);
-  --logo-size: clamp(24px, 2.5vw, 30px);
+  --logo-size: clamp(28px, 2.5vw, 30px);
 
   /* Muted colors */
   --muted-foreground: #a1a1aa;

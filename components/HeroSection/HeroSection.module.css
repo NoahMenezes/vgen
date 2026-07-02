@@ -126,8 +126,14 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 80px var(--logo-offset);
+  padding: 60px var(--logo-offset);
   box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .overviewSection {
+    padding: 80px var(--logo-offset);
+  }
 }
 
 /* SECTION 4: Details Section */
@@ -137,8 +143,14 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 80px var(--logo-offset);
+  padding: 60px var(--logo-offset);
   box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .detailsSection {
+    padding: 80px var(--logo-offset);
+  }
 }
 
 .detailsSection .overviewLabel {

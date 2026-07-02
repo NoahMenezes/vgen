@@ -117,7 +117,7 @@ export default function ContactSection() {
               className="space-y-4 border-l border-white/20 pl-6"
             >
               <p className="text-2xl font-light italic leading-relaxed text-white/90 font-serif-headline">
-                "We don't just build websites. We craft digital experiences that redefine how brands connect with their audiences."
+                &ldquo;We don&apos;t just build websites. We craft digital experiences that redefine how brands connect with their audiences.&rdquo;
               </p>
               <span className="block text-xs font-semibold tracking-widest uppercase text-white/40 font-sans">
                 — Vgen Team

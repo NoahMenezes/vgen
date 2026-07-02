@@ -89,7 +89,7 @@ export function getClosestDeviceProfile(width: number, height: number): DevicePr
   if (width === 0 || height === 0) return null;
   
   // Find exact match (portrait or landscape)
-  let match = DEVICE_PROFILES.find(
+  const match = DEVICE_PROFILES.find(
     (d) => (d.width === width && d.height === height) || (d.height === width && d.width === height)
   );
   
