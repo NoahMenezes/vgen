@@ -169,7 +169,9 @@ export default function LogoIntro() {
           <FlowingMenu 
             items={[
               { link: '#home', text: 'Home', image: 'https://picsum.photos/600/400?random=1' },
-              { link: '#about', text: 'About', image: 'https://picsum.photos/600/400?random=2' },
+              { link: '#work', text: 'Work', image: 'https://picsum.photos/600/400?random=4' },
+              { link: '#team', text: 'Team', image: 'https://picsum.photos/600/400?random=5' },
+              { link: '#expertise', text: 'Expertise', image: 'https://picsum.photos/600/400?random=6' },
               { link: '#contact', text: 'Contact', image: 'https://picsum.photos/600/400?random=3' }
             ]}
             speed={15}

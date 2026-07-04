@@ -14,10 +14,10 @@ interface InputGroupProps {
   required?: boolean;
 }
 
-function InputGroup({ 
-  label, 
-  placeholder, 
-  type, 
+function InputGroup({
+  label,
+  placeholder,
+  type,
   name,
   value,
   onChange,
@@ -53,7 +53,7 @@ export default function ContactSection() {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     const { name, email, phone } = formData;
     if (!name || !email || !phone) {
       alert("Please fill in all the fields.");
@@ -69,23 +69,23 @@ export default function ContactSection() {
   return (
     <section className="relative flex min-h-[100dvh] w-full bg-black selection:bg-white/30 p-2 lg:h-[100dvh] lg:overflow-hidden lg:p-4 z-20">
       <div className="flex w-full h-full gap-4 relative">
-        
+
         {/* Left Column: Hero Video & Agency Quote */}
         <div className="relative w-[52%] hidden lg:flex flex-col items-start justify-end pb-32 px-16 rounded-3xl overflow-hidden shadow-2xl h-full">
-          <video 
-            autoPlay 
-            muted 
-            loop 
+          <video
+            autoPlay
+            muted
+            loop
             playsInline
             className="absolute inset-0 w-full h-full object-cover"
           >
-            <source 
-              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_081238_406ed0e3-5d83-436e-a512-0bbff7ec5b95.mp4" 
-              type="video/mp4" 
+            <source
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260506_081238_406ed0e3-5d83-436e-a512-0bbff7ec5b95.mp4"
+              type="video/mp4"
             />
           </video>
 
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -98,7 +98,7 @@ export default function ContactSection() {
             }}
             className="z-10 w-full max-w-md space-y-12"
           >
-            <motion.div 
+            <motion.div
               variants={{
                 hidden: { opacity: 0, y: 10 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
@@ -109,7 +109,7 @@ export default function ContactSection() {
               <span className="text-xl font-semibold tracking-tight text-white font-sans">Vgen Agency</span>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               variants={{
                 hidden: { opacity: 0, y: 10 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
@@ -130,7 +130,7 @@ export default function ContactSection() {
         <div className="flex-1 flex flex-col items-center justify-start lg:justify-between pt-28 pb-8 lg:py-8 px-6 sm:px-12 lg:px-16 xl:px-24 overflow-y-auto lg:overflow-hidden h-full">
           <div className="hidden lg:block" />
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -145,35 +145,35 @@ export default function ContactSection() {
             </div>
 
             <form onSubmit={handleFormSubmit} className="space-y-5">
-              <InputGroup 
-                label="Full Name" 
-                placeholder="Enter your name" 
-                type="text" 
+              <InputGroup
+                label="Full Name"
+                placeholder="Enter your name"
+                type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                required 
+                required
               />
-              <InputGroup 
-                label="Email Address" 
-                placeholder="you@domain.com" 
-                type="email" 
+              <InputGroup
+                label="Email Address"
+                placeholder="you@domain.com"
+                type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                required 
+                required
               />
-              <InputGroup 
-                label="Phone Number" 
-                placeholder="+91 XXXXX XXXXX" 
-                type="tel" 
+              <InputGroup
+                label="Phone Number"
+                placeholder="+91 XXXXX XXXXX"
+                type="tel"
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
-                required 
+                required
               />
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 className="w-full h-14 bg-white text-black font-semibold rounded-xl hover:bg-white/90 active:scale-[0.98] transition-all duration-200 mt-6 cursor-pointer font-sans"
               >
                 Send to WhatsApp
@@ -194,7 +194,7 @@ export default function ContactSection() {
               <span className="text-white/20">•</span>
               <span className="hover:text-white transition-colors duration-150">Vibhu Porobo</span>
               <span className="text-white/20">•</span>
-              <span className="hover:text-white transition-colors duration-150">G Karrtikeya</span>
+              <span className="hover:text-white transition-colors duration-150">G. Kaarthikeya</span>
             </div>
           </div>
         </div>

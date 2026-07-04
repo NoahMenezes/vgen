@@ -230,7 +230,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
       </section>
 
       {/* SECTION 2: Vertical Video / Media Track */}
-      <div className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
+      <div id="work" className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
         {/* Slide 1 */}
         <div className="w-full h-[100vh] flex items-center justify-center">
           <div className={styles.mediaCard} />
@@ -248,7 +248,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
       </div>
 
       {/* SECTION 2.5: Team Section (Dark Theme) */}
-      <section className="w-full bg-[#0a0a0a] text-white pt-16 md:pt-32 pb-24 md:pb-48 px-4 md:px-12 lg:px-24 flex flex-col items-center">
+      <section id="team" className="w-full bg-[#0a0a0a] text-white pt-16 md:pt-32 pb-24 md:pb-48 px-4 md:px-12 lg:px-24 flex flex-col items-center">
         <div className="w-full max-w-[1200px] flex justify-start mb-12">
           <h3 className="font-sans text-[13px] uppercase tracking-[0.15em] text-white/40">
             Our Team
@@ -269,6 +269,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
 
       {/* SECTION 5: Agency Pillars Timeline Section (Dark background for glowing beam contrast) */}
       <section 
+        id="expertise"
         ref={servicesSectionRef}
         className="w-full bg-[#0a0a0a] text-white relative py-24 md:py-48 select-none overflow-hidden"
       >
