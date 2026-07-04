@@ -68,7 +68,7 @@
 /* SECTION 2: Horizontal Scroll Track */
 .track {
   position: relative;
-  height: 300vh; /* scroll length for 3 slides */
+  height: 350vh; /* scroll length for 3 slides + 50vh hold time buffer */
   width: 100%;
   box-sizing: border-box;
   background-color: var(--background);
@@ -94,7 +94,6 @@
   display: flex;
   width: 300vw;
   height: 100%;
-  transition: transform 0.1s ease-out; /* slight transition to smooth out scroll events */
   will-change: transform;
 }
 

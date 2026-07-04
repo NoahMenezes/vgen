@@ -122,8 +122,6 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
   );
 
   const [progress, setProgress] = useState(0);
-  const targetProgressRef = useRef(0);
-  const currentProgressRef = useRef(0);
 
   useEffect(() => {
     if (!landingSectionRef.current || !centerBlockRef.current) return;
@@ -147,6 +145,15 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
           },
         }
       );
+      
+      // Entry animation
+      gsap.to(`.${styles.heroWrapper}`, {
+        opacity: 1,
+        y: 0,
+        duration: 1.6,
+        ease: "power3.out",
+        delay: 0.2
+      });
     });
 
     return () => {
@@ -154,6 +161,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
     };
   }, []);
 
+  // Strict 1:1 scroll tracking for all devices (Mobile, Tablet, Desktop)
   useEffect(() => {
     let active = true;
 
@@ -162,33 +170,21 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
       const rect = trackRef.current.getBoundingClientRect();
       const viewHeight = window.innerHeight;
       
-      const totalScrollable = rect.height - viewHeight;
-      if (totalScrollable <= 0) return;
-      
       const currentScroll = -rect.top;
-      const pct = Math.min(Math.max(currentScroll / totalScrollable, 0), 1);
-      targetProgressRef.current = pct;
-    };
-
-    const updateProgress = () => {
-      if (!active) return;
       
-      const ease = 0.06; // Lower value = more viscous / heavier feel
-      const diff = targetProgressRef.current - currentProgressRef.current;
+      // Calculate progress based on exactly 200vh (2 screens) to ensure the 3rd slide locks in
+      // before the user scrolls past the section entirely. Since the track is 350vh, there's 50vh of "hold" time.
+      const scrollWindow = viewHeight * 2; 
+      const pct = Math.min(Math.max(currentScroll / scrollWindow, 0), 1);
       
-      currentProgressRef.current += diff * ease;
-      
-      if (Math.abs(diff) > 0.0001) {
-        setProgress(currentProgressRef.current);
-      } else {
-        setProgress(targetProgressRef.current);
+      // By applying directly without the custom easing loop, it stays perfectly synced with 
+      // the global SmoothScroll (Lenis) and guarantees the 3rd video is reached before moving down.
+      if (active) {
+        setProgress(pct);
       }
-
-      requestAnimationFrame(updateProgress);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    requestAnimationFrame(updateProgress);
     handleScroll();
 
     return () => {
@@ -318,60 +314,6 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         <TeamCarousel />
       </section>
 
-      {/* SECTION 3: Overview Section (White background) */}
-      <section className={`${styles.section} ${styles.overviewSection}`}>
-        <div className={styles.overviewGrid}>
-          {/* Left Column Labels */}
-          <div className={styles.labelCol}>
-            <h3 className={styles.overviewLabel}>Overview</h3>
-          </div>
-
-          {/* Right Column Main content */}
-          <div className={styles.contentCol}>
-            <ScrollReveal
-              baseOpacity={0.1}
-              enableBlur
-              baseRotation={0}
-              blurStrength={4}
-            >
-              Born in a digital-first studio, Vgen is a modern production collective built on craft, quality, and considered design. We bring globally sourced, locally optimized digital systems to thoughtfully designed interfaces across the web and beyond, creating unforgettable experiences for forward-thinking brands.
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: Details Section (Black background) */}
-      <section className={`${styles.section} ${styles.detailsSection}`}>
-        <div className={styles.overviewGrid}>
-          {/* Left Column Labels */}
-          <div className={styles.labelCol}>
-            <h3 className={styles.overviewLabel}>Details</h3>
-          </div>
-
-          {/* Right Column Main content */}
-          <div className={styles.contentCol}>
-            <ScrollReveal
-              baseOpacity={0.1}
-              enableBlur
-              baseRotation={0}
-              blurStrength={4}
-            >
-              Vgen was brought in to elevate next-generation digital presences and create websites that better reflect each brand&apos;s design-led ethos and distinctive spaces. Each workspace is defined by its own architectural character and sense of place, an approach that informs our work from strategy through execution.
-            </ScrollReveal>
-
-            <div className={styles.paragraphGap} />
-
-            <ScrollReveal
-              baseOpacity={0.1}
-              enableBlur
-              baseRotation={0}
-              blurStrength={4}
-            >
-              The result is a design-forward digital suite that showcases identity with clarity and intention, providing a beautifully considered experience.
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
 
       {/* SECTION 5: Agency Pillars Timeline Section (Dark background for glowing beam contrast) */}
       <section 
