@@ -216,13 +216,41 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
   }, []);
 
   const agencyPillars = [
-    { num: "01", title: "Web Development Services" },
-    { num: "02", title: "App Development Services" },
-    { num: "03", title: "AI Agent Automation Services" },
-    { num: "04", title: "Content Creation" },
-    { num: "05", title: "SEO & Digital Marketing" },
-    { num: "06", title: "Cloud & DevOps" },
-    { num: "07", title: "E-Commerce Solutions" }
+    { 
+      num: "01", 
+      title: "Web Development", 
+      content: "We believe in building digital architectures that are blazing fast, accessible, and designed to convert." 
+    },
+    { 
+      num: "02", 
+      title: "App Development", 
+      content: "Creating intuitive and powerful mobile experiences for iOS and Android that engage users seamlessly." 
+    },
+    { 
+      num: "03", 
+      title: "AI Agent Automation", 
+      content: "Deploying intelligent systems, LLMs, and custom automation workflows to enhance operations." 
+    },
+    { 
+      num: "04", 
+      title: "Content Creation", 
+      content: "Crafting compelling narratives and high-quality visuals to elevate your brand identity." 
+    },
+    { 
+      num: "05", 
+      title: "SEO & Digital Marketing", 
+      content: "Data-driven strategies to boost visibility, drive traffic, and maximize return on investment." 
+    },
+    { 
+      num: "06", 
+      title: "Cloud & DevOps", 
+      content: "Designing scalable, secure, and cost-effective hosting setups using modern cloud architectures." 
+    },
+    { 
+      num: "07", 
+      title: "E-Commerce Solutions", 
+      content: "Tailored digital commerce platforms built for high-performance brands and rapid conversion." 
+    }
   ];
 
   return (
@@ -409,9 +437,9 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
           </svg>
         </div>
 
-        <div className="max-w-[1200px] mx-auto w-full px-8 md:px-16 relative z-10">
+        <div className="max-w-[1200px] mx-auto w-full px-6 md:px-16 relative z-10">
           {/* Centered Content */}
-          <div className="flex flex-col gap-[30vh] md:gap-[50vh] pb-[10vh] md:pb-[20vh] items-center text-center">
+          <div className="flex flex-col gap-[25vh] md:gap-[40vh] pb-[10vh] md:pb-[20vh] items-center text-center">
             {agencyPillars.map((pillar, index) => {
               const sectionColor = [
                 "#06b6d4", // 0: Cyan
@@ -440,7 +468,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
                         {pillar.num}
                       </span>
                       <h4 
-                        className="font-sans text-4xl md:text-6xl lg:text-7xl tracking-tighter font-bold leading-[1.1]"
+                        className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tighter font-bold leading-[1.1]"
                         style={{ 
                           color: sectionColor, 
                           textShadow: `0 0 25px ${sectionColor}80` // 80 is 50% opacity in hex
@@ -448,6 +476,9 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
                       >
                         {pillar.title}
                       </h4>
+                      <p className="font-sans text-base sm:text-lg md:text-xl lg:text-2xl text-white/80 font-medium max-w-2xl leading-relaxed mt-4 md:mt-6 drop-shadow-sm px-2 md:px-0">
+                        {pillar.content}
+                      </p>
                     </div>
                   </motion.div>
                 </div>

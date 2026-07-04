@@ -14,23 +14,6 @@ export default function AboutSection() {
   const topPanelRef = useRef<HTMLDivElement>(null);
   const bottomPanelRef = useRef<HTMLDivElement>(null);
 
-  const pillars = [
-    {
-      num: "01",
-      title: "Web Development",
-      content: "We believe in building digital architectures that are blazing fast, accessible, and designed to convert."
-    },
-    {
-      num: "02",
-      title: "App Development",
-      content: "Apps should feel native, fluid, and intuitive, bridging the gap between desktop power and mobile convenience."
-    },
-    {
-      num: "03",
-      title: "AI Agents",
-      content: "Intelligent workflows and custom agents that automate actions, engage users, and build a smarter future."
-    }
-  ];
 
   useEffect(() => {
     const container = containerRef.current;
@@ -105,36 +88,7 @@ export default function AboutSection() {
           </p>
         </section>
 
-        <section className={styles.pillarsSection}>
-          <h3 className={styles.pillarsTitle}>Agency Pillars</h3>
-          
-          <div className={styles.cardsStack}>
-            {pillars.map((pillar, index) => {
-              const cardClass = 
-                index === 0 ? styles.card1 :
-                index === 1 ? styles.card2 :
-                styles.card3;
-              
-              const stickyTop = `${40 + index * 20}px`;
-              
-              return (
-                <div 
-                  key={index} 
-                  className={`${styles.pillarCard} ${cardClass}`}
-                  style={{ top: stickyTop, zIndex: index + 1 }}
-                >
-                  <div className={styles.cardHeader}>
-                    <h4 className={styles.cardTitle}>{pillar.title}</h4>
-                    <span className={styles.cardNum}>{pillar.num}</span>
-                  </div>
-                  <div className={styles.cardBody}>
-                    <p className={styles.cardText}>{pillar.content}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
+
       </div>
     </div>
   );
