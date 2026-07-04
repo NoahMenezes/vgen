@@ -52,18 +52,18 @@ function TeamCarousel() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             </div>
-            <div className="px-2 pt-4 pb-2">
-              <div className="flex justify-between items-baseline">
+            <div className="px-2 pt-4 pb-2 flex justify-between items-start">
+              <div className="flex flex-col max-w-[75%] pr-2">
                 <h3 className="text-base font-medium transition-all duration-500 group-hover:tracking-wider text-white">
                   {member.name}
                 </h3>
-                <span className="text-xs text-white/40">_0{index + 1}</span>
-              </div>
-              <div className="mt-1 flex items-center justify-between">
-                <span className="text-white/60 inline-block md:translate-y-6 text-sm md:opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                <span className="text-white/60 mt-1 text-sm leading-snug md:translate-y-6 md:opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                   {member.role}
                 </span>
-                <div className="inline-block md:translate-y-8 md:opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 flex items-center gap-3">
+              </div>
+              <div className="flex flex-col items-end gap-3 flex-shrink-0">
+                <span className="text-xs text-white/40">_0{index + 1}</span>
+                <div className="flex items-center gap-3 md:translate-y-8 md:opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   {member.social.instagram && (
                     <a
                       href={member.social.instagram}
