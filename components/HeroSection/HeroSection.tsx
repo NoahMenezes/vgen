@@ -101,7 +101,6 @@ function TeamCarousel() {
 }
 
 export default function HeroSection({ isVisible = true }: { isVisible?: boolean }) {
-  const trackRef = useRef<HTMLDivElement>(null);
   const landingSectionRef = useRef<HTMLDivElement>(null);
   const centerBlockRef = useRef<HTMLDivElement>(null);
   const servicesSectionRef = useRef<HTMLDivElement>(null);
@@ -120,8 +119,6 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
     [0, 0.16, 0.33, 0.5, 0.66, 0.83, 1],
     ["#06b6d4", "#ef4444", "#22c55e", "#a855f7", "#ec4899", "#f97316", "#facc15"] // cyan, red, green, purple, pink, orange, yellow
   );
-
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (!landingSectionRef.current || !centerBlockRef.current) return;
@@ -158,38 +155,6 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
 
     return () => {
       ctx.revert();
-    };
-  }, []);
-
-  // Strict 1:1 scroll tracking for all devices (Mobile, Tablet, Desktop)
-  useEffect(() => {
-    let active = true;
-
-    const handleScroll = () => {
-      if (!trackRef.current) return;
-      const rect = trackRef.current.getBoundingClientRect();
-      const viewHeight = window.innerHeight;
-      
-      const currentScroll = -rect.top;
-      
-      // Calculate progress based on exactly 200vh (2 screens) to ensure the 3rd slide locks in
-      // before the user scrolls past the section entirely. Since the track is 350vh, there's 50vh of "hold" time.
-      const scrollWindow = viewHeight * 2; 
-      const pct = Math.min(Math.max(currentScroll / scrollWindow, 0), 1);
-      
-      // By applying directly without the custom easing loop, it stays perfectly synced with 
-      // the global SmoothScroll (Lenis) and guarantees the 3rd video is reached before moving down.
-      if (active) {
-        setProgress(pct);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => {
-      active = false;
-      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
@@ -264,34 +229,21 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         </div>
       </section>
 
-      {/* SECTION 2: Horizontal Video / Media Track */}
-      <div ref={trackRef} className={styles.track}>
-        {/* Invisible Vertical Snap Points (ensures browser snaps to each video state) */}
-        <div className={styles.snapPoint} style={{ position: "absolute", top: 0 }} />
-        <div className={styles.snapPoint} style={{ position: "absolute", top: "100vh" }} />
-        <div className={styles.snapPoint} style={{ position: "absolute", top: "200vh" }} />
-        
-        {/* Sticky viewport content */}
-        <div className={styles.sticky}>
-          <div 
-            className={styles.horizontalContainer}
-            style={{ transform: `translate3d(-${progress * 200}vw, 0, 0)` }}
-          >
-            {/* Slide 1 */}
-            <div className={styles.slide}>
-              <div className={styles.mediaCard} />
-            </div>
+      {/* SECTION 2: Vertical Video / Media Track */}
+      <div className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
+        {/* Slide 1 */}
+        <div className="w-full h-[100vh] flex items-center justify-center">
+          <div className={styles.mediaCard} />
+        </div>
 
-            {/* Slide 2 */}
-            <div className={styles.slide}>
-              <div className={styles.mediaCard} />
-            </div>
+        {/* Slide 2 */}
+        <div className="w-full h-[100vh] flex items-center justify-center">
+          <div className={styles.mediaCard} />
+        </div>
 
-            {/* Slide 3 */}
-            <div className={styles.slide}>
-              <div className={styles.mediaCard} />
-            </div>
-          </div>
+        {/* Slide 3 */}
+        <div className="w-full h-[100vh] flex items-center justify-center">
+          <div className={styles.mediaCard} />
         </div>
       </div>
 
