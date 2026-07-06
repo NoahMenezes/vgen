@@ -184,33 +184,13 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
     },
     { 
       num: "02", 
-      title: "App Development", 
-      content: "Creating intuitive and powerful mobile experiences for iOS and Android that engage users seamlessly." 
-    },
-    { 
-      num: "03", 
       title: "AI Agent Automation", 
       content: "Deploying intelligent systems, LLMs, and custom automation workflows to enhance operations." 
     },
     { 
-      num: "04", 
+      num: "03", 
       title: "Content Creation", 
       content: "Crafting compelling narratives and high-quality visuals to elevate your brand identity." 
-    },
-    { 
-      num: "05", 
-      title: "SEO & Digital Marketing", 
-      content: "Data-driven strategies to boost visibility, drive traffic, and maximize return on investment." 
-    },
-    { 
-      num: "06", 
-      title: "Cloud & DevOps", 
-      content: "Designing scalable, secure, and cost-effective hosting setups using modern cloud architectures." 
-    },
-    { 
-      num: "07", 
-      title: "E-Commerce Solutions", 
-      content: "Tailored digital commerce platforms built for high-performance brands and rapid conversion." 
     }
   ];
 
