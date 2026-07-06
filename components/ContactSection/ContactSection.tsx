@@ -60,10 +60,11 @@ export default function ContactSection() {
       return;
     }
 
-    const baseMessage = `Hi Vgen Team! I would like to get in touch to discuss a new project.\n\n• Name: ${name}\n• Email: ${email}\n• Phone: ${phone}`;
+    const subject = encodeURIComponent(`New Inquiry from ${name}`);
+    const baseMessage = `Hi Vgen Team,\n\nI would like to get in touch to discuss a new project.\n\n• Name: ${name}\n• Email: ${email}\n• Phone: ${phone}`;
     const encodedMessage = encodeURIComponent(baseMessage);
-    const whatsappUrl = `https://wa.me/919999999999?text=${encodedMessage}`;
-    window.open(whatsappUrl, "_blank");
+    const mailtoUrl = `mailto:hello@vgen.com?subject=${subject}&body=${encodedMessage}`;
+    window.open(mailtoUrl, "_blank");
   };
 
   return (
@@ -140,7 +141,7 @@ export default function ContactSection() {
             <div>
               <h2 className="text-3xl font-medium tracking-tight text-white font-sans">Contact Us</h2>
               <p className="text-white/40 text-sm mt-2 font-sans">
-                Input your details below to instantly start a conversation on WhatsApp.
+                Input your details below to instantly send us an email inquiry.
               </p>
             </div>
 
@@ -176,7 +177,7 @@ export default function ContactSection() {
                 type="submit"
                 className="w-full h-14 bg-white text-black font-semibold rounded-xl hover:bg-white/90 active:scale-[0.98] transition-all duration-200 mt-6 cursor-pointer font-sans"
               >
-                Send to WhatsApp
+                Send Email
               </button>
             </form>
           </motion.div>
@@ -188,13 +189,13 @@ export default function ContactSection() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white/50 font-medium font-sans">
               <span className="text-white hover:text-white transition-colors duration-150">Noah Menezes</span>
               <span className="text-white/20">•</span>
-              <span className="hover:text-white transition-colors duration-150">Jared Furtado</span>
+              <span className="text-white hover:text-white transition-colors duration-150">Jared Furtado</span>
               <span className="text-white/20">•</span>
-              <span className="hover:text-white transition-colors duration-150">Piyush Prajapat</span>
+              <span className="text-white hover:text-white transition-colors duration-150">Piyush Prajapat</span>
               <span className="text-white/20">•</span>
-              <span className="hover:text-white transition-colors duration-150">Vibhu Porobo</span>
+              <span className="text-white hover:text-white transition-colors duration-150">Vibhu Porobo</span>
               <span className="text-white/20">•</span>
-              <span className="hover:text-white transition-colors duration-150">G. Kaarthikeya</span>
+              <span className="text-white hover:text-white transition-colors duration-150">G. Kaarthikeya</span>
             </div>
           </div>
         </div>

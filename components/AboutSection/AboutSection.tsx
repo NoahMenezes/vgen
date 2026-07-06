@@ -57,11 +57,11 @@ export default function AboutSection() {
 
   return (
     <div ref={containerRef} className={styles.aboutWrapper}>
-      
+
       {/* Top Panel: Intro and Team Picture (Pinned on scroll trigger) */}
       <div ref={topPanelRef} id="about-top-panel" className={styles.topPanel}>
         <h2 className={styles.introText}>
-          We are Vgen; a <span className={styles.serifItalic}>production</span> agency specialised in <span className={styles.serifItalic}>web, app and AI agents</span>.
+          We are Vgen; a <span className={styles.serifItalic}>production</span> agency specialised in <span className={styles.serifItalic}>Web Development, Content creation and AI Automation</span>.
         </h2>
 
         <div className={styles.teamPictureContainer}>
@@ -72,11 +72,11 @@ export default function AboutSection() {
       </div>
 
       {/* Bottom Panel: Mission & Pillars (Revealed via GSAP Ball Expand) */}
-      <div 
+      <div
         ref={bottomPanelRef}
-        id="about-panel" 
+        id="about-panel"
         className={styles.bottomPanel}
-        style={{ 
+        style={{
           clipPath: "circle(0px at 50% 0%)",
           WebkitClipPath: "circle(0px at 50% 0%)"
         }}
@@ -84,7 +84,7 @@ export default function AboutSection() {
         <section className={styles.missionSection}>
           <h3 className={styles.label}>Mission</h3>
           <p className={styles.missionText}>
-            We create <span className={styles.serifItalic}>magnetic commerce</span> that attracts, resonates and converts, helping brands turn <span className={styles.serifItalic}>brave ideas</span> into <span className={styles.serifItalic}>digital experiences</span> that captivate their audience, build trust, and drive <span className={styles.serifItalic}>lasting growth</span>.
+            We build <span className={styles.serifItalic}>high-performance web applications</span>, deploy intelligent <span className={styles.serifItalic}>AI automations</span>, and design high-impact <span className={styles.serifItalic}>content campaigns</span> that captivate audiences, build trust, and drive exponential, <span className={styles.serifItalic}>lasting growth</span>.
           </p>
         </section>
 
