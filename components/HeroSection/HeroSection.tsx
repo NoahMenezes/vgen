@@ -227,6 +227,21 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         </div>
       </div>
 
+      <section className="w-full bg-[#0a0a0a] text-white py-24 md:py-32 px-4 md:px-12 lg:px-24 flex justify-center items-center">
+        <div className="max-w-4xl text-center">
+          <ScrollReveal
+            baseOpacity={0.1}
+            enableBlur
+            baseRotation={0}
+            blurStrength={4}
+          >
+            We create magnetic commerce that attracts, resonates, and converts. 
+            We help brands turn brave ideas into digital experiences that captivate audiences, 
+            build trust, and drive lasting growth.
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* SECTION 2.5: Team Section (Dark Theme) */}
       <section id="team" className="w-full bg-[#0a0a0a] text-white pt-16 md:pt-32 pb-24 md:pb-48 px-4 md:px-12 lg:px-24 flex flex-col items-center">
         <div className="w-full max-w-[1200px] flex justify-start mb-12">
