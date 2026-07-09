@@ -77,7 +77,9 @@ export default function StormBackground() {
     scene.add(camera);
 
     // Main particle cloud Geometry
-    const count = deviceType === 'mobile' ? 15000 : deviceType === 'tablet' ? 30000 : 50000;
+    // Performance budget: keep visual impact, cut main-thread / GPU cost on weak devices
+    const count =
+      deviceType === "mobile" ? 6000 : deviceType === "tablet" ? 16000 : 32000;
     const radius = 2.5;
     const positions = new Float32Array(count * 3);
     const scales = new Float32Array(count);

@@ -1,0 +1,285 @@
+# 🔥 VGEN Master Audit Prompt — Performance · SEO · GEO · AI Visibility
+
+> **Copy this entire prompt and paste it into any AI coding agent (Claude, ChatGPT, Gemini, Copilot, etc.) to receive a comprehensive, actionable audit of the Vgen agency website.**
+
+---
+
+## THE PROMPT
+
+```
+You are a senior web performance engineer, SEO architect, and AI search optimization specialist. I need you to perform a comprehensive, ruthlessly detailed audit of my agency website across 4 pillars: PERFORMANCE, SEO, GEO (Generative Engine Optimization), and BEST PRACTICES/SECURITY.
+
+This is my dream development agency website. I need it to score 90+ on all Lighthouse pillars, rank on Google for our key queries, and get CITED by AI search engines (ChatGPT, Perplexity, Google AI Overviews, Gemini). The current state is bad — I need you to find every problem and give me specific, file-level fixes.
+
+---
+
+## ABOUT THE WEBSITE
+
+**Business:** Vgen — a digital production agency specializing in Web Development, AI Agent Automation, and Content Creation. Based in Goa, India.
+**Domain:** vgen.studio (or whatever your deployed domain is — update this)
+**Target Audience:** Startups, SMBs, and brands looking for web development, AI automation, and content production services.
+**Key Queries We Want to Rank For:**
+- "web development agency Goa"
+- "AI automation agency India"
+- "best web development agency for startups"
+- "content creation agency"
+- "Next.js development agency"
+- "digital agency India"
+- "AI agent services"
+- "Vgen agency"
+
+---
+
+## TECH STACK (EXACT VERSIONS)
+
+- **Framework:** Next.js 16.2.9 (App Router, Turbopack)
+- **React:** 19.2.4
+- **TypeScript:** 5.x
+- **Styling:** Tailwind CSS v4 + CSS Modules + vanilla CSS
+- **Animation Libraries:**
+  - GSAP 3.15 (ScrollTrigger for scroll-driven animations)
+  - Framer Motion 12.42 (declarative motion components)
+  - Lenis 1.3.25 (smooth scroll)
+- **3D:** Three.js 0.185 (50K particle storm with custom GLSL shaders, EffectComposer post-processing)
+- **Icons:** Lucide React
+- **UI:** shadcn/ui components, Base UI React
+- **Package Manager:** Bun
+- **Fonts:** Google Fonts loaded via `@import url()` in CSS AND via `next/font/google` (DUAL loading — this is a problem)
+  - Inter (300-700 weights via CSS @import)
+  - Geist, Geist_Mono, Playfair_Display (via next/font/google in layout.tsx)
+
+---
+
+## COMPLETE PROJECT STRUCTURE
+
+```
+vgen/
+├── app/
+│   ├── layout.tsx          # Root layout — loads 3 Google fonts via next/font, imports SmoothScroll, minimal metadata
+│   ├── page.tsx            # Just renders <LogoIntro /> — entire site is a single "use client" tree
+│   ├── globals.css         # @import url() for Inter font (RENDER BLOCKING), Tailwind v4, shadcn tokens, custom vars
+│   ├── favicon.ico         # 25KB
+│   └── global-error.tsx    # Error boundary
+├── components/
+│   ├── LogoIntro/          # Page orchestrator — intro video, burger menu, FlowingMenu overlay, renders all sections
+│   │   └── LogoIntro.tsx   # "use client" — manages intro state, scroll lock, renders Hero/About/Contact
+│   ├── HeroSection/
+│   │   ├── HeroSection.tsx     # "use client" — 586 lines, video carousels (2 sets), team grid, SVG timeline, GSAP animations
+│   │   ├── StormBackground.tsx # "use client" — 474 lines, Three.js 50K particle system with GLSL shaders + EffectComposer
+│   │   ├── ScrollReveal.tsx    # "use client" — word-by-word GSAP scroll reveal with blur
+│   │   └── *.module.css
+│   ├── AboutSection/
+│   │   └── AboutSection.tsx    # "use client" — GSAP clip-path reveal, pinned scroll panel
+│   ├── ContactSection/
+│   │   └── ContactSection.tsx  # "use client" — contact form, external CloudFront video, mailto: submission
+│   ├── FlowingMenu/
+│   │   └── FlowingMenu.tsx     # GSAP marquee menu with edge-detection hover
+│   ├── DeviceLogic/
+│   │   ├── DeviceProfiles.ts   # 86 device profiles database (6.5KB)
+│   │   └── useDeviceDetection.ts # Client-side device detection hook
+│   └── common/
+│       └── SmoothScroll.tsx    # Lenis + GSAP ticker integration
+├── hooks/
+│   └── useResponsive.ts       # Re-export of useDeviceDetection
+├── public/                    # 148MB TOTAL — THIS IS CRITICAL
+│   ├── intro.mp4              # 2.8MB — autoplay intro video
+│   ├── Video1.mp4             # 2.9MB — portfolio carousel
+│   ├── Video2.mp4             # 3.6MB — portfolio carousel
+│   ├── Video3.mp4             # 2.9MB — portfolio carousel
+│   ├── Video1_mobile.mp4      # 2.4MB — mobile variants
+│   ├── Video2_mobile.mp4      # 2.5MB — mobile variants
+│   ├── Video3_mobile.mp4      # 1.6MB — mobile variants
+│   ├── Dam Good Fish Ad 1.mp4 # 28MB — client work video
+│   ├── Dam_Good_Fish_variety.mp4 # 43MB — client work video
+│   ├── The Sock Street Ad 1.mp4  # 20MB — client work video
+│   ├── The Sock Street Ad 2.mp4  # 4.2MB — client work video
+│   ├── Walnut_Journey_Final(1).mp4 # 35MB — client work video
+│   ├── Noah.jpeg              # 60KB — team headshot
+│   ├── Jared1.png             # 700KB — team headshot (PNG, not WebP!)
+│   ├── Vibhu.jpeg             # 72KB
+│   ├── Kaarthikeya.jpeg       # 72KB
+│   ├── Piyush.jpeg            # 36KB
+│   └── Jared.jpeg             # 148KB (unused?)
+│   ❌ NO robots.txt
+│   ❌ NO sitemap.xml
+│   ❌ NO manifest.json
+│   ❌ NO OG image
+├── next.config.ts             # Minimal — only turbopack root config, NO image optimization, NO headers
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## KNOWN CRITICAL ISSUES (I've already identified these — verify and add more)
+
+### Performance
+1. **148MB of static assets** in public/ — 5 client work videos alone are 130MB+
+2. **All videos use `preload="auto"`** — browser tries to buffer ALL videos immediately
+3. **Three.js (~550KB) eagerly imported** at page level — not code-split or lazy-loaded
+4. **CSS `@import url('https://fonts.googleapis.com/...')` in globals.css** — 2x render-blocking (fetch CSS → parse → fetch font files)
+5. **DUAL font loading:** Inter loaded via CSS @import AND separate fonts loaded via next/font/google — redundant network requests
+6. **Entire page is a single "use client" tree** — page.tsx renders LogoIntro (client) which renders everything. ZERO server components. The entire React tree ships to the client.
+7. **GSAP, Framer Motion, and Lenis ALL loaded** — three animation libraries simultaneously
+8. **50K particle system on mobile** (reduced to 15K but still heavy) — runs EffectComposer post-processing
+9. **External video from CloudFront** in ContactSection loads on scroll without lazy loading
+10. **FlowingMenu loads picsum.photos images** — external dependency, no fallback
+11. **No image optimization** — images served as raw JPEG/PNG, not using Next.js Image optimization properly (some use next/image, team headshots in HeroSection do)
+12. **Jared1.png is 700KB** — should be WebP and compressed
+
+### SEO
+1. **No robots.txt** — search engines have no crawl guidance
+2. **No sitemap.xml** — search engines can't discover pages efficiently
+3. **Minimal metadata** — title is "Vgen-Next Generation Digital Studio" (vague), description is generic
+4. **No Open Graph tags** — no og:image, og:type, og:url
+5. **No Twitter Card tags**
+6. **No canonical URL**
+7. **No structured data / JSON-LD** — no Organization, LocalBusiness, or WebSite schema
+8. **No hreflang** (if targeting international)
+9. **Multiple H1/H2 issues** — LogoIntro has an H1 "Vgen", HeroSection has H2 "Vgen" again, ScrollReveal renders everything as H2
+10. **No semantic HTML** — sections lack proper article/nav/header/footer structure
+11. **No alt text strategy** — team images have name as alt, but no descriptive context
+12. **Contact form uses mailto:** — no server-side handling, no form action for search engines
+13. **Hash-based navigation** (#home, #work, #team) — not crawlable as separate pages
+
+### GEO / AI Search Optimization
+1. **No content extractability** — AI systems can't extract clean answers from animation-heavy, JS-rendered content
+2. **No FAQ section** — missed opportunity for AI citation
+3. **No comparison content** — no "why choose Vgen" or "Vgen vs competitors"
+4. **No statistics or social proof** — no client counts, project numbers, or metrics
+5. **No expert attribution** — no author bios, no credentials displayed
+6. **No blog or knowledge base** — zero indexable, citable content
+7. **AI bots likely blocked** — no robots.txt means default allow, but no explicit permission either
+8. **No definition blocks** — no "What is Vgen?" extractable paragraph
+9. **Services described in animations, not crawlable text** — "Web Development", "AI Agent Automation", "Content Creation" are inside GSAP-animated sections
+
+### Best Practices / Security
+1. **No Content-Security-Policy header**
+2. **No HSTS header**
+3. **No X-Frame-Options**
+4. **No Referrer-Policy**
+5. **No security headers configured** in next.config.ts at all
+
+---
+
+## WHAT I NEED FROM YOU
+
+### PHASE 1: DEEP AUDIT
+Perform a comprehensive audit across all 4 pillars. For each issue found:
+- **Severity:** 🔴 Critical / 🟡 Warning / 🟢 Info
+- **Impact:** Which metric it affects (LCP, FCP, TBT, CLS, SEO score, AI citation rate)
+- **Current state:** What's wrong now
+- **Root cause:** Why it's happening (reference specific files and line numbers)
+- **Fix:** Exact code change needed
+
+### PHASE 2: PRIORITIZED ACTION PLAN
+After the audit, create a prioritized action plan in this format:
+
+#### Batch 1: Quick Wins (< 1 hour each, deploy immediately)
+- Things like robots.txt, sitemap, metadata, font loading fix, security headers
+
+#### Batch 2: Medium Effort (1-4 hours each, staging test)
+- Things like code splitting Three.js, video lazy loading, image optimization
+
+#### Batch 3: Architecture Changes (1-2 days, full QA)
+- Things like converting to Server Components, adding blog/content pages, structured data
+
+#### Batch 4: Content Strategy (Ongoing)
+- Blog posts, case studies, comparison pages for AI citation
+
+### PHASE 3: CODE CHANGES
+For each fix, provide:
+1. **File path** (e.g., `app/layout.tsx`)
+2. **Before** code snippet
+3. **After** code snippet
+4. **Expected improvement** (e.g., "LCP -1.2s estimated", "Adds FAQ schema for AI extraction")
+
+### OUTPUT FORMAT
+Structure your response with these exact headers:
+```
+## 🔍 AUDIT RESULTS
+
+### Performance Audit
+### SEO Audit
+### GEO / AI Visibility Audit
+### Best Practices & Security Audit
+
+## 📋 PRIORITIZED ACTION PLAN
+
+### Batch 1: Quick Wins
+### Batch 2: Medium Effort
+### Batch 3: Architecture Changes
+### Batch 4: Content Strategy
+
+## 💻 CODE CHANGES
+
+### Fix 1: [Title]
+### Fix 2: [Title]
+... (numbered sequentially)
+
+## 📊 PROJECTED SCORE IMPROVEMENTS
+| Metric | Current (Est.) | After Batch 1 | After Batch 2 | After All |
+```
+
+---
+
+## SPECIAL INSTRUCTIONS
+
+1. **Be ruthless.** Don't sugarcoat anything. This is my dream agency — I need every single issue found.
+2. **Be specific.** Don't say "optimize images" — tell me exactly which file, what format, what dimensions, and the exact command or code.
+3. **Reference the AI SEO research.** Use the Princeton GEO study findings: citations boost visibility 40%, statistics 37%, expert quotes 30%. Tell me exactly what content blocks to add.
+4. **Consider Indian market.** We're based in Goa, India. Local SEO matters. Include LocalBusiness schema, Google Business Profile recommendations.
+5. **Think about AI crawlers.** GPTBot, PerplexityBot, ClaudeBot, Google-Extended — make sure they can all access and extract our content.
+6. **Don't break the animations.** The GSAP/Three.js effects are our USP. Optimize them, don't remove them. Lazy-load and code-split, but keep the visual impact.
+7. **Next.js 16 specific.** Use the latest Next.js patterns — Server Components by default, "use client" only where needed, metadata API, generateStaticParams, etc.
+8. **Deployment target.** We deploy to Vercel. Include vercel.json security headers and edge config recommendations.
+```
+
+---
+
+## HOW TO USE THIS PROMPT
+
+> [!TIP]
+> ### Step 1: Copy the Prompt
+> Copy everything between the ` ``` ` fences above (the entire "THE PROMPT" section).
+
+> [!IMPORTANT]
+> ### Step 2: Customize Before Pasting
+> Before pasting into your AI agent, update these fields:
+> - **Domain:** Replace `vgen.studio` with your actual deployed domain
+> - **Key Queries:** Add or modify the target search queries for your specific market
+> - **Deployment Target:** If not Vercel, change to Netlify/AWS/etc.
+
+> [!NOTE]
+> ### Step 3: Paste into Your AI Agent
+> This prompt works with:
+> - **Claude Code / Antigravity** — paste directly, it will read your codebase
+> - **ChatGPT** — paste the prompt, then share code files as needed
+> - **Cursor / Windsurf** — paste in chat with your project open
+> - **Any coding agent** — the prompt is self-contained with all context
+
+> [!WARNING]
+> ### Step 4: Execute the Fixes
+> The agent will return a structured action plan. Execute Batch 1 immediately (quick wins), then move to Batch 2 and 3. Batch 4 is ongoing content strategy.
+
+---
+
+## PRE-IDENTIFIED ISSUES SUMMARY
+
+| Category | Critical 🔴 | Warning 🟡 | Info 🟢 |
+|----------|:-----------:|:----------:|:-------:|
+| **Performance** | 6 | 4 | 2 |
+| **SEO** | 5 | 5 | 3 |
+| **GEO/AI** | 4 | 3 | 2 |
+| **Security** | 3 | 2 | 0 |
+| **Total** | **18** | **14** | **7** |
+
+### Top 5 Most Impactful Fixes (Do These First)
+
+| # | Fix | Impact | Effort |
+|---|-----|--------|--------|
+| 1 | Remove CSS `@import` for Google Fonts, consolidate to `next/font/google` only | FCP -0.8s, LCP -1.0s | 15 min |
+| 2 | Add `robots.txt` + `sitemap.xml` + comprehensive metadata + JSON-LD schema | SEO score +20-30 points | 30 min |
+| 3 | Lazy-load Three.js with `next/dynamic({ ssr: false })` | TBT -200ms, bundle -550KB | 20 min |
+| 4 | Change all video `preload="auto"` to `preload="none"` + add `loading="lazy"` | LCP -2s, bandwidth -130MB | 10 min |
+| 5 | Add security headers in `next.config.ts` | Best Practices +15 points | 15 min |

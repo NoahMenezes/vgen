@@ -13,13 +13,29 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const MENU_PLACEHOLDER =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect fill="#1a1a1a" width="600" height="400"/><text x="50%" y="50%" fill="#666" font-family="system-ui,sans-serif" font-size="24" text-anchor="middle" dy=".3em">Vgen</text></svg>`
+  );
+
 export default function LogoIntro() {
-  const [isVideoIntroDone, setIsVideoIntroDone] = useState(false);
+  const [isIntroDone, setIsIntroDone] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Lock scroll during intro, unlock to allow normal scrolling once video is done
+  // Brief loading animation, then unlock scroll
   useEffect(() => {
-    if (isVideoIntroDone) {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const ms = prefersReduced ? 200 : 1400;
+    const timer = window.setTimeout(() => setIsIntroDone(true), ms);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (isIntroDone) {
       document.body.classList.remove("scroll-locked");
     } else {
       document.body.classList.add("scroll-locked");
@@ -27,14 +43,15 @@ export default function LogoIntro() {
     return () => {
       document.body.classList.remove("scroll-locked");
     };
-  }, [isVideoIntroDone]);
+  }, [isIntroDone]);
 
-
-
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleScrollTo = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     e.preventDefault();
     setIsMenuOpen(false);
-    const id = href.replace('#', '');
+    const id = href.replace("#", "");
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -42,31 +59,30 @@ export default function LogoIntro() {
   };
 
   return (
-    <div 
-      className={`min-h-screen relative select-none ${isVideoIntroDone ? "overflow-visible" : "overflow-hidden"}`}
-      style={{ backgroundColor: isVideoIntroDone ? "transparent" : "#0a0a0a" }}
+    <div
+      className={`min-h-screen relative select-none ${isIntroDone ? "overflow-visible" : "overflow-hidden"}`}
+      style={{ backgroundColor: isIntroDone ? "transparent" : "#0a0a0a" }}
     >
-      
-      {/* Intro Video Overlay */}
-      <div 
-        className={`fixed inset-0 bg-black z-50 transition-opacity duration-1000 ${
-          isVideoIntroDone ? "opacity-0 pointer-events-none" : "opacity-100"
+      {/* Loading overlay */}
+      <div
+        className={`${styles.loadingOverlay} ${
+          isIntroDone ? styles.loadingDone : ""
         }`}
+        aria-hidden={isIntroDone}
+        aria-busy={!isIntroDone}
       >
-        <video 
-          src="/intro.mp4"
-          autoPlay 
-          muted 
-          playsInline 
-          onEnded={() => setIsVideoIntroDone(true)}
-          className="w-full h-full object-cover"
-        />
+        <div className={styles.loadingInner}>
+          <span className={styles.loadingBrand}>Vgen</span>
+          <div className={styles.loadingBarTrack} role="progressbar">
+            <div className={styles.loadingBarFill} />
+          </div>
+        </div>
       </div>
 
-      {/* Static Logo Text "Vgen" (Always top-left now, fade in after video) */}
-      <h1 
+      {/* Brand mark (not H1 — primary H1 lives in hero) */}
+      <div
         className={`fixed font-serif-headline font-normal uppercase tracking-[0.25em] z-40 transition-opacity duration-1000 ${
-          isVideoIntroDone ? "opacity-100" : "opacity-0"
+          isIntroDone ? "opacity-100" : "opacity-0"
         }`}
         style={{
           fontSize: "var(--logo-size)",
@@ -74,44 +90,57 @@ export default function LogoIntro() {
           left: "var(--logo-offset)",
           margin: 0,
         }}
+        aria-hidden
       >
         Vgen
-      </h1>
+      </div>
 
-      {/* Unified Hamburger Menu Button (visible on all screens after intro) */}
-      <button 
+      <button
+        type="button"
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         className={`${styles.burgerButton} ${isMenuOpen ? styles.open : ""} ${
-          isVideoIntroDone ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"
+          isIntroDone
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
         style={{
           top: "var(--logo-offset)",
           right: "var(--logo-offset)",
         }}
+        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isMenuOpen}
       >
         <span className={styles.burgerLine1} />
         <span className={styles.burgerLine2} />
         <span className={styles.burgerLine3} />
       </button>
 
-      {/* Fullscreen Overlay Menu */}
-      <div 
+      <nav
         className={`${styles.menuOverlay} ${
-          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          isMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         }`}
+        aria-label="Primary"
+        aria-hidden={!isMenuOpen}
       >
-        {/* Header spacer inside overlay */}
         <div className={styles.menuHeader} />
 
-        {/* Flowing Menu UI replacing static vertical links */}
-        <div style={{ flex: 1, position: 'relative', width: '100%', minHeight: '300px' }}>
-          <FlowingMenu 
+        <div
+          style={{
+            flex: 1,
+            position: "relative",
+            width: "100%",
+            minHeight: "300px",
+          }}
+        >
+          <FlowingMenu
             items={[
-              { link: '#home', text: 'Home', image: 'https://picsum.photos/600/400?random=1' },
-              { link: '#work', text: 'Work', image: 'https://picsum.photos/600/400?random=4' },
-              { link: '#team', text: 'Team', image: 'https://picsum.photos/600/400?random=5' },
-              { link: '#expertise', text: 'Expertise', image: 'https://picsum.photos/600/400?random=6' },
-              { link: '#contact', text: 'Contact', image: 'https://picsum.photos/600/400?random=3' }
+              { link: "#home", text: "Home", image: MENU_PLACEHOLDER },
+              { link: "#work", text: "Work", image: MENU_PLACEHOLDER },
+              { link: "#team", text: "Team", image: MENU_PLACEHOLDER },
+              { link: "#expertise", text: "Expertise", image: MENU_PLACEHOLDER },
+              { link: "#contact", text: "Contact", image: MENU_PLACEHOLDER },
             ]}
             speed={15}
             textColor="#ffffff"
@@ -123,31 +152,30 @@ export default function LogoIntro() {
           />
         </div>
 
-        {/* Footer inside overlay */}
         <div className={styles.menuFooter}>
           <span className={styles.supportLabel}>Need Support?</span>
-          <a href="mailto:hello@vgen.co" className={styles.supportEmail}>
-            hello@vgen.co
+          <a
+            href="mailto:support@vgen.studio"
+            className={styles.supportEmail}
+          >
+            support@vgen.studio
           </a>
         </div>
-      </div>
+      </nav>
 
       <main>
-        {/* Home Section */}
         <div id="home">
-          <HeroSection isVisible={isVideoIntroDone} />
+          <HeroSection isVisible={isIntroDone} />
         </div>
 
-        {/* Stacked Sections (Always rendered for SEO and rapid hydration) */}
-        <div id="transition-container" className="w-full relative">
+        {/* <div id="transition-container" className="w-full relative">
           <AboutSection />
-        </div>
-        
+        </div> */}
+
         <div id="contact" className="w-full relative z-30">
           <ContactSection />
         </div>
       </main>
-
     </div>
   );
 }
