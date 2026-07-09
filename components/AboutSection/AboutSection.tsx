@@ -23,8 +23,8 @@ export default function AboutSection() {
     if (!container || !topPanel || !bottomPanel) return;
 
     const ctx = gsap.context(() => {
-      // Pin the top half (Intro + Team picture) when its bottom hits the bottom of the viewport
-      // and scrub the clip path of the bottom panel (Mission + Pillars) as it scrolls up
+      // Pin the top half (Intro) when its bottom hits the bottom of the viewport
+      // and scrub the clip path of the bottom panel (Mission) as it scrolls up
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: topPanel,
@@ -58,17 +58,16 @@ export default function AboutSection() {
   return (
     <div ref={containerRef} className={styles.aboutWrapper}>
 
-      {/* Top Panel: Intro and Team Picture (Pinned on scroll trigger) */}
+      {/* Top Panel: Intro (Pinned on scroll trigger) */}
       <div ref={topPanelRef} id="about-top-panel" className={styles.topPanel}>
         <h2 className={styles.introText}>
-          We are Vgen; a <span className={styles.serifItalic}>production</span> agency specialised in <span className={styles.serifItalic}>Web Development, Content creation and AI Automation</span>.
+          We are Vgen; a newly launched{" "}
+          <span className={styles.serifItalic}>production</span> studio in Goa specialised in{" "}
+          <span className={styles.serifItalic}>
+            Web Development, Content creation and AI Automation
+          </span>
+          .
         </h2>
-
-        <div className={styles.teamPictureContainer}>
-          <div className={styles.teamPicturePlaceholder}>
-            <span className={styles.placeholderText}>Team picture</span>
-          </div>
-        </div>
       </div>
 
       {/* Bottom Panel: Mission & Pillars (Revealed via GSAP Ball Expand) */}

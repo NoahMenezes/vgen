@@ -42,7 +42,7 @@ const jsonLd = {
       url: "https://vgen.studio",
       name: "Vgen",
       description:
-        "Vgen is a Goa-based digital production agency for web development, AI agent automation, and content creation.",
+        "Vgen is a newly launched digital production studio in Goa for web development, AI agent automation, and content creation.",
       publisher: { "@id": "https://vgen.studio/#organization" },
       inLanguage: "en",
     },
@@ -55,7 +55,7 @@ const jsonLd = {
           name: "What does Vgen do?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Vgen is a digital production agency in Goa, India, specializing in web development, AI agent automation, and content creation for startups and brands.",
+            text: "Vgen is a newly launched digital production studio in Goa, India, specializing in web development, AI agent automation, and content creation. The public portfolio currently features personal team projects while the studio opens for first clients.",
           },
         },
         {

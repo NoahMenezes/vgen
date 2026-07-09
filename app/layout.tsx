@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | Vgen",
   },
   description:
-    "Vgen is a Goa-based digital production agency for startups and brands: Next.js web development, AI agent automation, and content creation that converts.",
+    "Vgen is a newly launched digital production studio in Goa: Next.js web development, AI agent automation, and content creation. Personal portfolio work while we open for first clients.",
   keywords: [
     "web development agency Goa",
     "AI automation agency India",

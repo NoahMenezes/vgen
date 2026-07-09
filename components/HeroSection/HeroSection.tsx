@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight, Mail, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { useResponsive } from "../../hooks/useResponsive";
 import styles from "./HeroSection.module.css";
 import ScrollReveal from "./ScrollReveal";
+import TeamGrid from "@/components/TeamGrid";
 
 const StormBackground = dynamic(() => import("./StormBackground"), {
   ssr: false,
@@ -29,30 +29,31 @@ type WorkItem = {
 const WEB_WORK: WorkItem[] = [
   {
     id: "web-1",
-    title: "Sony Headphone",
-    youtubeId: null,
+    title: "Sony Earphones",
+    youtubeId: "bqM2tFsPUBc",
     projectUrl: "https://sony-headphone-ochre.vercel.app/",
   },
   {
     id: "web-2",
-    title: "Copperleaf Goa",
-    youtubeId: null,
-    projectUrl: "https://copperleafgoa.vercel.app/",
-  },
-  {
-    id: "web-3",
     title: "Military Project",
-    youtubeId: null,
+    youtubeId: "rCx5wnBtZFQ",
     projectUrl: "https://military-project.vercel.app/",
   },
 ];
 
 const CONTENT_WORK: WorkItem[] = [
-  { id: "content-1", title: "Dam Good Fish — Ad 1", youtubeId: null },
-  { id: "content-2", title: "Dam Good Fish — Variety", youtubeId: null },
-  { id: "content-3", title: "The Sock Street — Ad 1", youtubeId: null },
-  { id: "content-4", title: "The Sock Street — Ad 2", youtubeId: null },
-  { id: "content-5", title: "Walnut Journey", youtubeId: null },
+  { id: "content-1", title: "Fish Brand", youtubeId: "wME7FUtewrg" },
+  {
+    id: "content-2",
+    title: "Sock Brand  ShowDown",
+    youtubeId: "1KNRna0HNfY",
+  },
+  {
+    id: "content-3",
+    title: " Sock Brand Sports",
+    youtubeId: "Q0TbUa2ioRY",
+  },
+  { id: "content-4", title: "Walnut Journey", youtubeId: "kvsfyhB-Nzg" },
 ];
 
 function YoutubeEmbed({ item }: { item: WorkItem }) {
@@ -79,7 +80,7 @@ function YoutubeEmbed({ item }: { item: WorkItem }) {
           {item.title}
         </p>
         <p className="max-w-md text-xs tracking-wide text-white/40 font-sans">
-          YouTube embed placeholder — add a video ID to load this project.
+          Personal project · YouTube embed pending — add video ID when published
         </p>
       </div>
     </div>
@@ -102,89 +103,6 @@ const curvyPathDFullWidth = (() => {
   }
   return points.join(" ");
 })();
-
-const TEAM_MEMBERS = [
-  { id: "noah", name: "Noah Menezes", role: "Developer", desc: "Architecting high-performance applications and writing pristine, robust code.", image: "/Noah.webp", color: "#D4EBF6", social: { instagram: "https://www.instagram.com/noah_menezes09/", linkedin: "https://www.linkedin.com/in/noah-menezes-26066a351/" } },
-  { id: "vibhu", name: "Vibhu Porobo", role: "SEO Specialist", desc: "Driving organic growth, search visibility, and strategic content optimization.", image: "/Vibhu.webp", color: "#E2E2E9", social: { instagram: "https://www.instagram.com/vibhuporobo/", linkedin: "https://www.linkedin.com/in/vibhu-porobo-a26521338/" } },
-  { id: "jared", name: "Jared Furtado", role: "Founder & Sales Executive", desc: "Visionary strategist building partnerships and driving the agency's growth.", image: "/Jared1.webp", color: "#CAD2C5", social: { linkedin: "https://www.linkedin.com/in/jared-furtado/" } },
-  { id: "piyush", name: "Piyush Prajapat", role: "Sales Executive & Content Designer", desc: "Bridging creative storytelling with high-impact sales strategies.", image: "/Piyush.webp", color: "#FFE5D9", social: { instagram: "https://www.instagram.com/piyush.ing19/", linkedin: "https://www.linkedin.com/in/piyush-prajapat/" } },
-  { id: "karrtikeya", name: "Gangavarapu Kaarthikeya", role: "Developer", desc: "Designing scalable, secure, and cost-effective digital architectures.", image: "/Kaarthikeya.webp", color: "#F0E6EF", social: { instagram: "https://www.instagram.com/kaarthikeya_450/", linkedin: "https://www.linkedin.com/in/gangavarapu-kaarthikeya-836790324/" } }
-];
-
-function TeamCarousel() {
-  return (
-    <div className="w-full mt-12 max-w-[1200px] mx-auto px-4">
-      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {TEAM_MEMBERS.map((member, index) => (
-          <div key={member.id} className="group overflow-hidden">
-            <div className="relative h-96 w-full overflow-hidden rounded-md transition-all duration-500 group-hover:rounded-xl">
-              <Image
-                className="h-full w-full object-cover object-top"
-                src={member.image}
-                alt={`${member.name}, ${member.role} at Vgen agency, Goa`}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
-            </div>
-            <div className="px-2 pt-4 pb-2 flex justify-between items-start">
-              <div className="flex flex-col max-w-[75%] pr-2">
-                <h3 className="text-base font-medium transition-all duration-500 group-hover:tracking-wider text-white">
-                  {member.name}
-                </h3>
-                <span className="text-white/60 mt-1 text-sm leading-snug md:translate-y-6 md:opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  {member.role}
-                </span>
-              </div>
-              <div className="flex flex-col items-end gap-3 flex-shrink-0">
-                <span className="text-xs text-white/40">_0{index + 1}</span>
-                <div className="flex items-center gap-2 mt-1">
-                  {member.social.instagram && (
-                    <a
-                      href={member.social.instagram}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white bg-white/20 p-2 rounded-full hover:bg-white/30 transition-colors shadow-sm"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                      </svg>
-                    </a>
-                  )}
-                  {member.social.linkedin && (
-                    <a
-                      href={member.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white bg-white/20 p-2 rounded-full hover:bg-white/30 transition-colors shadow-sm"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                      </svg>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
-            <div className="px-2 pb-4 pt-1.5 flex flex-col gap-2">
-              <p className="text-[13px] text-white/50 leading-relaxed font-sans">
-                {member.desc}
-              </p>
-              <a
-                href="mailto:support@vgen.studio"
-                className="inline-flex items-center gap-1.5 text-xs text-white/30 hover:text-white/80 transition-colors duration-150 font-sans self-start"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                support@vgen.studio
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 const slideVariants = {
   enter: (direction: number) => ({
@@ -358,10 +276,10 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
             What is Vgen?
           </h2>
           <p className="text-base md:text-lg leading-relaxed text-white/75 font-sans">
-            Vgen is a digital production agency in Goa, India, specializing in
-            web development, AI agent automation, and content creation for
-            startups and brands. We design high-performance web apps, deploy
-            intelligent workflows, and produce campaigns that convert.
+            Vgen is a newly launched digital production studio in Goa, India,
+            specializing in web development, AI agent automation, and content
+            creation. Our public portfolio features personal team projects while
+            we open for first clients—and ship work that converts.
           </p>
         </div>
       </section>
@@ -383,7 +301,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
       <div id="work" className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
         <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black group">
           <div className="absolute top-4 left-6 z-30 text-white/40 text-[10px] font-sans tracking-widest pointer-events-none">
-            Web work
+            Web · personal projects
           </div>
           <div className="w-full h-[calc(100vh-120px)] relative overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
@@ -439,7 +357,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
 
         <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black group">
           <div className="absolute top-4 left-6 z-30 text-white/40 text-[10px] font-sans tracking-widest pointer-events-none">
-            Content work
+            Content · personal projects
           </div>
           <div className="w-full h-[calc(100vh-120px)] relative overflow-hidden">
             <AnimatePresence initial={false} custom={direction2} mode="popLayout">
@@ -498,10 +416,8 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
             baseRotation={0}
             blurStrength={4}
           >
-            We are Vgen; a production agency specialized in web development, AI automations, and content creation.
-            We create magnetic digital experiences that attract, resonate, and convert.
-            By leveraging cutting-edge technology and stunning design, we help brands turn brave ideas into captivating realities
-            that build trust, drive lasting growth, and redefine how they connect with their audiences.
+            We are Vgen; a newly launched production studio in Goa specialized in web development, AI automations, and content creation.
+            Our portfolio starts with personal projects that prove the craft—while we open for first clients and build magnetic digital experiences that convert.
           </ScrollReveal>
         </div>
       </section>
@@ -522,7 +438,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
           </div>
         </ScrollReveal>
 
-        <TeamCarousel />
+        <TeamGrid />
       </section>
 
 
@@ -543,9 +459,19 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
             <div>
               <dt className="text-lg font-medium text-white">What does Vgen do?</dt>
               <dd className="mt-2 text-white/60 leading-relaxed">
-                Vgen is a digital production agency in Goa offering web
+                We&apos;re a newly launched studio in Goa offering web
                 development, AI agent automation, and content creation for
                 startups and brands.
+              </dd>
+            </div>
+            <div>
+              <dt className="text-lg font-medium text-white">
+                Is the portfolio client work?
+              </dt>
+              <dd className="mt-2 text-white/60 leading-relaxed">
+                Not yet. Everything shown is a personal project from the team—
+                proof of craft while we take on first clients. Real client work
+                will be published as we ship it.
               </dd>
             </div>
             <div>
@@ -553,17 +479,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
                 Where is Vgen based?
               </dt>
               <dd className="mt-2 text-white/60 leading-relaxed">
-                We are based in Goa, India, and work with clients across India
-                and worldwide.
-              </dd>
-            </div>
-            <div>
-              <dt className="text-lg font-medium text-white">
-                What stack do you use for web development?
-              </dt>
-              <dd className="mt-2 text-white/60 leading-relaxed">
-                We specialize in modern stacks including Next.js, React, and
-                high-performance frontends tailored to conversion and SEO.
+                Goa, India. We work with partners across India and worldwide.
               </dd>
             </div>
             <div>
@@ -578,7 +494,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
                 >
                   support@vgen.studio
                 </a>
-                .
+                . We&apos;re actively looking for first partners.
               </dd>
             </div>
           </dl>
