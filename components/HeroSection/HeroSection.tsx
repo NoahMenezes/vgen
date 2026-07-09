@@ -130,7 +130,9 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
   const [direction, setDirection] = useState(0);
 
-  const videos = ["/Video1.mp4", "/Video2.mp4", "/Video3.mp4"];
+  const desktopVideos = ["/Video1.mp4", "/Video2.mp4", "/Video3.mp4"];
+  const mobileVideos = ["/Video1_mobile.mp4", "/Video2_mobile.mp4", "/Video3_mobile.mp4"];
+  const videos = isMobile ? mobileVideos : desktopVideos;
 
   const handleNextVideo = () => {
     setDirection(1);
