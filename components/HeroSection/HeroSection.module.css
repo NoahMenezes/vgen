@@ -353,3 +353,54 @@
   opacity: 0;
   visibility: hidden;
 }
+
+/* Border Beam Animation Pill */
+.borderBeamContainer {
+  position: relative;
+  padding: 1px; /* The border width */
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  display: inline-block;
+}
+
+.borderBeamContainer::before {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 400%;
+  height: 400%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 120deg,
+    #ff2d6b 180deg,
+    #ffd36b 240deg,
+    transparent 300deg,
+    transparent 360deg
+  );
+  animation: rotateBeam 4s linear infinite;
+  pointer-events: none;
+}
+
+.borderBeamInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(12px);
+  z-index: 1;
+}
+
+@keyframes rotateBeam {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

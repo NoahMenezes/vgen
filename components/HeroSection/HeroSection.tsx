@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useResponsive } from "../../hooks/useResponsive";
 import styles from "./HeroSection.module.css";
 import ScrollReveal from "./ScrollReveal";
@@ -100,6 +101,24 @@ function TeamCarousel() {
   );
 }
 
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? "30%" : "-30%",
+    opacity: 0,
+    scale: 0.95,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    scale: 1,
+  },
+  exit: (direction: number) => ({
+    x: direction < 0 ? "30%" : "-30%",
+    opacity: 0,
+    scale: 0.95,
+  }),
+};
+
 export default function HeroSection({ isVisible = true }: { isVisible?: boolean }) {
   const landingSectionRef = useRef<HTMLDivElement>(null);
   const centerBlockRef = useRef<HTMLDivElement>(null);
@@ -107,6 +126,21 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
 
   // Custom Responsive Logic
   const { isMobile } = useResponsive();
+
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
+
+  const videos = ["/Video1.mp4", "/Video2.mp4", "/Video3.mp4"];
+
+  const handleNextVideo = () => {
+    setDirection(1);
+    setCurrentVideoIndex((prev) => (prev + 1) % videos.length);
+  };
+
+  const handlePrevVideo = () => {
+    setDirection(-1);
+    setCurrentVideoIndex((prev) => (prev - 1 + videos.length) % videos.length);
+  };
 
   // Timeline beam animation hooks
   const { scrollYProgress: servicesProgress } = useScroll({
@@ -212,8 +246,58 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
       {/* SECTION 2: Vertical Video / Media Track */}
       <div id="work" className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
         {/* Slide 1 */}
-        <div className="w-full h-[100vh] flex items-center justify-center">
-          <div className={styles.mediaCard} />
+        <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black">
+          {/* Video Container (touches the top, no top padding) */}
+          <div className="w-full h-[calc(100vh-120px)] relative overflow-hidden">
+            <AnimatePresence initial={false} custom={direction} mode="popLayout">
+              <motion.video
+                key={currentVideoIndex}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  x: { type: "spring", stiffness: 220, damping: 26 },
+                  scale: { duration: 0.4 },
+                  opacity: { duration: 0.3 }
+                }}
+                src={videos[currentVideoIndex]}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="absolute inset-0 w-full h-full object-cover transform-gpu"
+                style={{ backfaceVisibility: "hidden" }}
+              />
+            </AnimatePresence>
+          </div>
+          {/* Controls Below the Video */}
+          <div className="w-full h-[120px] flex items-center justify-center bg-black z-20">
+            {/* Border Beam Animation Pill */}
+            <div className={styles.borderBeamContainer}>
+              <div className={styles.borderBeamInner}>
+                <button
+                  onClick={handlePrevVideo}
+                  className="p-2.5 md:p-3 rounded-full hover:bg-white/10 active:bg-white/20 text-white transition-all active:scale-95 cursor-pointer flex items-center justify-center group"
+                  aria-label="Previous Video"
+                >
+                  <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:-translate-x-0.5" />
+                </button>
+                <span className="text-white/80 text-xs md:text-sm font-sans tracking-widest min-w-[60px] md:min-w-[70px] text-center font-medium select-none">
+                  0{currentVideoIndex + 1} &mdash; 03
+                </span>
+                <button
+                  onClick={handleNextVideo}
+                  className="p-2.5 md:p-3 rounded-full hover:bg-white/10 active:bg-white/20 text-white transition-all active:scale-95 cursor-pointer flex items-center justify-center group"
+                  aria-label="Next Video"
+                >
+                  <ArrowRight className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Slide 2 */}
