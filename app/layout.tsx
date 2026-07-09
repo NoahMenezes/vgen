@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/common";
+import JsonLd from "@/components/seo/JsonLd";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,8 +22,65 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Vgen-Next Generation Digital Studio",
-  description: "Experience the next generation of visual production and generative media.",
+  metadataBase: new URL("https://vgen.studio"),
+  title: {
+    default:
+      "Vgen | Web Development, AI Automation & Content Agency in Goa",
+    template: "%s | Vgen",
+  },
+  description:
+    "Vgen is a newly launched digital production studio in Goa: Next.js web development, AI agent automation, and content creation. Personal portfolio work while we open for first clients.",
+  keywords: [
+    "web development agency Goa",
+    "AI automation agency India",
+    "Next.js development agency",
+    "content creation agency",
+    "digital agency India",
+    "AI agent services",
+    "Vgen agency",
+  ],
+  authors: [{ name: "Vgen", url: "https://vgen.studio" }],
+  creator: "Vgen",
+  publisher: "Vgen",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://vgen.studio",
+    siteName: "Vgen",
+    title: "Vgen | Web, AI Automation & Content Agency",
+    description:
+      "Web development, AI agents, and content production from Goa, India.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Vgen — digital production agency",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vgen | Web, AI Automation & Content Agency",
+    description:
+      "Next.js development, AI automation, and content creation for ambitious brands.",
+    images: ["/og.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "technology",
 };
 
 export default function RootLayout({
@@ -36,6 +94,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased dark overflow-x-hidden`}
     >
       <body className="min-h-full flex flex-col overflow-x-hidden w-full max-w-[100vw]">
+        <JsonLd />
         <SmoothScroll />
         {children}
       </body>

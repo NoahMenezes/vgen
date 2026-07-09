@@ -1,0 +1,124 @@
+.brandMark {
+  position: fixed;
+  z-index: 60;
+  font-family: var(--font-serif-headline), Georgia, serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0;
+  mix-blend-mode: difference;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+  line-height: 1;
+  padding-left: 0.15em;
+}
+
+.burgerButton {
+  position: fixed;
+  z-index: 60;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  align-items: flex-end;
+  mix-blend-mode: difference;
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.burgerLine1,
+.burgerLine2,
+.burgerLine3 {
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 1px;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: right center;
+}
+
+.burgerLine1 {
+  width: 18px;
+}
+
+.burgerLine2 {
+  width: 24px;
+}
+
+.burgerLine3 {
+  width: 12px;
+}
+
+.burgerButton.open .burgerLine1 {
+  transform: rotate(-45deg) translate(-2px, -3px);
+  width: 24px;
+}
+
+.burgerButton.open .burgerLine2 {
+  opacity: 0;
+  width: 0;
+}
+
+.burgerButton.open .burgerLine3 {
+  transform: rotate(45deg) translate(-2px, 3px);
+  width: 24px;
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: #0a0a0a;
+  padding: var(--logo-offset);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menuHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 1.5rem;
+}
+
+.menuFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: clamp(0px, 4vw, 40px);
+}
+
+.supportLabel {
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 1vw, 11px);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #71717a;
+  margin: 0;
+}
+
+.supportEmail {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 300;
+  color: #ffffff;
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.3s ease;
+}
+
+.supportEmail:hover {
+  color: #71717a;
+}
