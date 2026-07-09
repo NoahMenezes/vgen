@@ -14,32 +14,12 @@ if (typeof window !== "undefined") {
 }
 
 export default function LogoIntro() {
-  const [isCurtainUp, setIsCurtainUp] = useState(false);
-  const [isAtLeft, setIsAtLeft] = useState(false);
-  // Removed hasMounted for immediate SSR SEO parsing
+  const [isVideoIntroDone, setIsVideoIntroDone] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Lock scroll during intro, unlock to allow normal scrolling once video is done
   useEffect(() => {
-
-    // Phase 1: Wait 3 seconds, then slide curtain up and move logo to top center
-    const curtainTimer = setTimeout(() => {
-      setIsCurtainUp(true);
-    }, 3000);
-
-    // Phase 2: Wait 4.8 seconds (3s initial + 1.8s vertical transition), then slide logo to the left corner slowly
-    const leftTimer = setTimeout(() => {
-      setIsAtLeft(true);
-    }, 4800);
-
-    return () => {
-      clearTimeout(curtainTimer);
-      clearTimeout(leftTimer);
-    };
-  }, []);
-
-  // Lock scroll during intro, unlock to allow normal scrolling once logo is positioned
-  useEffect(() => {
-    if (isAtLeft) {
+    if (isVideoIntroDone) {
       document.body.classList.remove("scroll-locked");
     } else {
       document.body.classList.add("scroll-locked");
@@ -47,7 +27,7 @@ export default function LogoIntro() {
     return () => {
       document.body.classList.remove("scroll-locked");
     };
-  }, [isAtLeft]);
+  }, [isVideoIntroDone]);
 
 
 
@@ -61,43 +41,48 @@ export default function LogoIntro() {
     }
   };
 
-
-
-
   return (
     <div 
-      className={`min-h-screen relative select-none ${isAtLeft ? "overflow-visible" : "overflow-hidden"}`}
-      style={{ backgroundColor: isAtLeft ? "transparent" : "#0a0a0a" }}
+      className={`min-h-screen relative select-none ${isVideoIntroDone ? "overflow-visible" : "overflow-hidden"}`}
+      style={{ backgroundColor: isVideoIntroDone ? "transparent" : "#0a0a0a" }}
     >
       
-      {/* Black Curtain Section (in front initially) */}
+      {/* Intro Video Overlay */}
       <div 
-        className={`fixed inset-0 bg-black z-10 transition-transform duration-[1.6s] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          isCurtainUp ? "translate-y-[-100%]" : "translate-y-0"
+        className={`fixed inset-0 bg-black z-50 transition-opacity duration-1000 ${
+          isVideoIntroDone ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
-      />
+      >
+        <video 
+          src="/intro.mp4"
+          autoPlay 
+          muted 
+          playsInline 
+          onEnded={() => setIsVideoIntroDone(true)}
+          className="w-full h-full object-cover"
+        />
+      </div>
 
-      {/* Centered Logo Text "Vgen" (Z-indexed above curtain) */}
+      {/* Static Logo Text "Vgen" (Always top-left now, fade in after video) */}
       <h1 
-        className={`font-serif-headline font-normal uppercase tracking-[0.25em] ${styles.logoTransition} ${
-          !isCurtainUp 
-            ? styles.logoStage0
-            : isAtLeft
-            ? styles.logoStage2
-            : styles.logoStage1
+        className={`fixed font-serif-headline font-normal uppercase tracking-[0.25em] z-40 transition-opacity duration-1000 ${
+          isVideoIntroDone ? "opacity-100" : "opacity-0"
         }`}
         style={{
           fontSize: "var(--logo-size)",
+          top: "var(--logo-offset)",
+          left: "var(--logo-offset)",
+          margin: 0,
         }}
       >
         Vgen
       </h1>
 
-      {/* Unified Hamburger Menu Button (visible on all screens after logo settles) */}
+      {/* Unified Hamburger Menu Button (visible on all screens after intro) */}
       <button 
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         className={`${styles.burgerButton} ${isMenuOpen ? styles.open : ""} ${
-          isAtLeft ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"
+          isVideoIntroDone ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
         style={{
           top: "var(--logo-offset)",
@@ -150,7 +135,7 @@ export default function LogoIntro() {
       <main>
         {/* Home Section */}
         <div id="home">
-          <HeroSection isVisible={isAtLeft} />
+          <HeroSection isVisible={isVideoIntroDone} />
         </div>
 
         {/* Stacked Sections (Always rendered for SEO and rapid hydration) */}

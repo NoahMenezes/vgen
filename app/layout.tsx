@@ -21,7 +21,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Vgen — Next-Generation Visual Synthesis",
+  title: "Vgen-Next Generation Digital Studio",
   description: "Experience the next generation of visual production and generative media.",
 };
 

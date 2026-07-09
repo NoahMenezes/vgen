@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Mail } from "lucide-react";
 import { useResponsive } from "../../hooks/useResponsive";
 import styles from "./HeroSection.module.css";
 import ScrollReveal from "./ScrollReveal";
@@ -31,11 +31,11 @@ const curvyPathDFullWidth = (() => {
 })();
 
 const TEAM_MEMBERS = [
-  { id: "noah", name: "Noah Menezes", role: "Developer", desc: "Architecting high-performance applications and writing pristine, robust code.", image: "/Noah.jpeg", color: "#D4EBF6", social: { instagram: "https://www.instagram.com/noah_menezes09/", linkedin: "https://www.linkedin.com/in/noah-menezes-26066a351/" } },
-  { id: "vibhu", name: "Vibhu Porobo", role: "SEO Specialist", desc: "Driving organic growth, search visibility, and strategic content optimization.", image: "/Vibhu.jpeg", color: "#E2E2E9", social: { instagram: "https://www.instagram.com/vibhuporobo/", linkedin: "https://www.linkedin.com/in/vibhu-porobo-a26521338/" } },
-  { id: "jared", name: "Jared Furtado", role: "Founder & Sales Executive", desc: "Visionary strategist building partnerships and driving the agency's growth.", image: "/Jared1.png", color: "#CAD2C5", social: { linkedin: "https://www.linkedin.com/in/jared-furtado/" } },
-  { id: "piyush", name: "Piyush Prajapat", role: "Sales Executive & Content Designer", desc: "Bridging creative storytelling with high-impact sales strategies.", image: "/Piyush.jpeg", color: "#FFE5D9", social: { instagram: "https://www.instagram.com/piyush.ing19/", linkedin: "https://www.linkedin.com/in/piyush-prajapat/" } },
-  { id: "karrtikeya", name: "Gangavarapu Kaarthikeya", role: "Developer", desc: "Designing scalable, secure, and cost-effective digital architectures.", image: "/Kaarthikeya.jpeg", color: "#F0E6EF", social: { instagram: "https://www.instagram.com/kaarthikeya_450/", linkedin: "https://www.linkedin.com/in/gangavarapu-kaarthikeya-836790324/" } }
+  { id: "noah", name: "Noah Menezes", role: "Developer", desc: "Architecting high-performance applications and writing pristine, robust code.", email: "noah@vgen.studio", image: "/Noah.jpeg", color: "#D4EBF6", social: { instagram: "https://www.instagram.com/noah_menezes09/", linkedin: "https://www.linkedin.com/in/noah-menezes-26066a351/" } },
+  { id: "vibhu", name: "Vibhu Porobo", role: "SEO Specialist", desc: "Driving organic growth, search visibility, and strategic content optimization.", email: "vibhu@vgen.studio", image: "/Vibhu.jpeg", color: "#E2E2E9", social: { instagram: "https://www.instagram.com/vibhuporobo/", linkedin: "https://www.linkedin.com/in/vibhu-porobo-a26521338/" } },
+  { id: "jared", name: "Jared Furtado", role: "Founder & Sales Executive", desc: "Visionary strategist building partnerships and driving the agency's growth.", email: "jared@vgen.studio", image: "/Jared1.png", color: "#CAD2C5", social: { linkedin: "https://www.linkedin.com/in/jared-furtado/" } },
+  { id: "piyush", name: "Piyush Prajapat", role: "Sales Executive & Content Designer", desc: "Bridging creative storytelling with high-impact sales strategies.", email: "piyush@vgen.studio", image: "/Piyush.jpeg", color: "#FFE5D9", social: { instagram: "https://www.instagram.com/piyush.ing19/", linkedin: "https://www.linkedin.com/in/piyush-prajapat/" } },
+  { id: "karrtikeya", name: "Gangavarapu Kaarthikeya", role: "Developer", desc: "Designing scalable, secure, and cost-effective digital architectures.", email: "kaarthikeya@vgen.studio", image: "/Kaarthikeya.jpeg", color: "#F0E6EF", social: { instagram: "https://www.instagram.com/kaarthikeya_450/", linkedin: "https://www.linkedin.com/in/gangavarapu-kaarthikeya-836790324/" } }
 ];
 
 function TeamCarousel() {
@@ -94,6 +94,21 @@ function TeamCarousel() {
                 </div>
               </div>
             </div>
+            {/* Description & Email */}
+            <div className="px-2 pb-4 pt-1.5 flex flex-col gap-2">
+              <p className="text-[13px] text-white/50 leading-relaxed font-sans">
+                {member.desc}
+              </p>
+              {member.email && (
+                <a
+                  href={`mailto:${member.email}`}
+                  className="inline-flex items-center gap-1.5 text-xs text-white/30 hover:text-white/80 transition-colors duration-150 font-sans self-start"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  {member.email}
+                </a>
+              )}
+            </div>
           </div>
         ))}
       </div>
@@ -142,6 +157,27 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
   const handlePrevVideo = () => {
     setDirection(-1);
     setCurrentVideoIndex((prev) => (prev - 1 + videos.length) % videos.length);
+  };
+
+  const [currentVideoIndex2, setCurrentVideoIndex2] = useState(0);
+  const [direction2, setDirection2] = useState(0);
+
+  const videos2 = [
+    "/Dam Good Fish Ad 1.mp4",
+    "/Dam_Good_Fish_variety.mp4",
+    "/The Sock Street Ad 1.mp4",
+    "/The Sock Street Ad 2.mp4",
+    "/Walnut_Journey_Final(1).mp4"
+  ];
+
+  const handleNextVideo2 = () => {
+    setDirection2(1);
+    setCurrentVideoIndex2((prev) => (prev + 1) % videos2.length);
+  };
+
+  const handlePrevVideo2 = () => {
+    setDirection2(-1);
+    setCurrentVideoIndex2((prev) => (prev - 1 + videos2.length) % videos2.length);
   };
 
   // Timeline beam animation hooks
@@ -245,15 +281,39 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         </div>
       </section>
 
+      {/* Motivating Text Before Videos */}
+      <section className="w-full bg-[#0a0a0a] text-white py-24 md:py-32 px-4 md:px-12 lg:px-24 flex justify-center items-center relative z-20">
+        <div className="max-w-4xl text-center text-[clamp(24px,3vw,42px)] leading-[1.4] font-serif-headline text-white/90">
+          <ScrollReveal
+            baseOpacity={0.1}
+            enableBlur
+            baseRotation={0}
+            blurStrength={6}
+          >
+            {"We don't just build websites; we engineer digital ecosystems. By fusing AI automation with cutting-edge design, we transform brave visions into magnetic realities that captivate and convert."}
+          </ScrollReveal>
+        </div>
+      </section>
+
       {/* SECTION 2: Vertical Video / Media Track */}
       <div id="work" className="w-full flex flex-col" style={{ backgroundColor: "var(--background)" }}>
         {/* Slide 1 */}
-        <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black">
+        <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black group">
+          {/* Section Label */}
+          <div className="absolute top-4 left-6 z-30 text-white/40 text-[10px] font-sans tracking-widest pointer-events-none">1</div>
           {/* Video Container (touches the top, no top padding) */}
           <div className="w-full h-[calc(100vh-120px)] relative overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.video
                 key={currentVideoIndex}
+                onDoubleClick={() => {
+                  const urls = [
+                    "https://sony-headphone-ochre.vercel.app/",
+                    "https://copperleafgoa.vercel.app/",
+                    "https://military-project.vercel.app/"
+                  ];
+                  window.location.href = urls[currentVideoIndex];
+                }}
                 custom={direction}
                 variants={slideVariants}
                 initial="enter"
@@ -270,7 +330,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
                 loop
                 playsInline
                 preload="auto"
-                className="absolute inset-0 w-full h-full object-cover transform-gpu"
+                className="absolute inset-0 w-full h-full object-cover md:object-contain transform-gpu"
                 style={{ backfaceVisibility: "hidden" }}
               />
             </AnimatePresence>
@@ -303,13 +363,68 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
         </div>
 
         {/* Slide 2 */}
-        <div className="w-full h-[100vh] flex items-center justify-center">
-          <div className={styles.mediaCard} />
-        </div>
-
-        {/* Slide 3 */}
-        <div className="w-full h-[100vh] flex items-center justify-center">
-          <div className={styles.mediaCard} />
+        <div className="w-full h-[100vh] flex flex-col items-center justify-start relative overflow-hidden bg-black group">
+          {/* Section Label */}
+          <div className="absolute top-4 left-6 z-30 text-white/40 text-[10px] font-sans tracking-widest pointer-events-none">2</div>
+          {/* Video Container (touches the top, no top padding) */}
+          <div className="w-full h-[calc(100vh-120px)] relative overflow-hidden">
+            <AnimatePresence initial={false} custom={direction2} mode="popLayout">
+              <motion.video
+                key={currentVideoIndex2}
+                onDoubleClick={(e) => {
+                  const target = e.currentTarget as HTMLVideoElement & { webkitRequestFullscreen?: () => Promise<void> };
+                  if (target.requestFullscreen) {
+                    target.requestFullscreen();
+                  } else if (target.webkitRequestFullscreen) {
+                    target.webkitRequestFullscreen();
+                  }
+                }}
+                custom={direction2}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{
+                  x: { type: "spring", stiffness: 220, damping: 26 },
+                  scale: { duration: 0.4 },
+                  opacity: { duration: 0.3 }
+                }}
+                src={videos2[currentVideoIndex2]}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                className="absolute inset-0 w-full h-full object-cover md:object-contain transform-gpu"
+                style={{ backfaceVisibility: "hidden" }}
+              />
+            </AnimatePresence>
+          </div>
+          {/* Controls Below the Video */}
+          <div className="w-full h-[120px] flex items-center justify-center bg-black z-20">
+            {/* Border Beam Animation Pill */}
+            <div className={styles.borderBeamContainer}>
+              <div className={styles.borderBeamInner}>
+                <button
+                  onClick={handlePrevVideo2}
+                  className="p-2.5 md:p-3 rounded-full hover:bg-white/10 active:bg-white/20 text-white transition-all active:scale-95 cursor-pointer flex items-center justify-center group"
+                  aria-label="Previous Video"
+                >
+                  <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:-translate-x-0.5" />
+                </button>
+                <span className="text-white/80 text-xs md:text-sm font-sans tracking-widest min-w-[60px] md:min-w-[70px] text-center font-medium select-none">
+                  0{currentVideoIndex2 + 1} &mdash; 0{videos2.length}
+                </span>
+                <button
+                  onClick={handleNextVideo2}
+                  className="p-2.5 md:p-3 rounded-full hover:bg-white/10 active:bg-white/20 text-white transition-all active:scale-95 cursor-pointer flex items-center justify-center group"
+                  aria-label="Next Video"
+                >
+                  <ArrowRight className="w-4 h-4 md:w-5 md:h-5 transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
