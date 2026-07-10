@@ -418,7 +418,7 @@ export type TeamMember = {
 };
 
 export const TEAM_MEMBERS: TeamMember[] = [
-    {
+  {
     id: "jared",
     name: "Jared Furtado",
     role: "Founder & SEO GEO Strategist",
@@ -426,7 +426,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/Jared1.webp",
     social: { linkedin: "https://www.linkedin.com/in/jared-furtado/" },
   },
-    {
+  {
     id: "piyush",
     name: "Piyush Prajapat",
     role: "Co-Founder & Content Designer",
@@ -440,7 +440,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "noah",
     name: "Noah Menezes",
-    role: "Automation Expert",
+    role: "Automation Expert & Developer",
     desc: "Architecting high-performance applications and writing pristine, robust code.",
     image: "/Noah.webp",
     social: {
