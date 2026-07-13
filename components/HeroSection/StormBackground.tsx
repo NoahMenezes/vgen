@@ -57,9 +57,9 @@ export default function StormBackground() {
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    // Renderer setup
+    const pixelRatio = deviceType === "mobile" ? 1 : Math.min(window.devicePixelRatio, 2);
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height);
 
     // Scene & Fog
@@ -79,7 +79,7 @@ export default function StormBackground() {
     // Main particle cloud Geometry
     // Performance budget: keep visual impact, cut main-thread / GPU cost on weak devices
     const count =
-      deviceType === "mobile" ? 6000 : deviceType === "tablet" ? 16000 : 32000;
+      deviceType === "mobile" ? 4000 : deviceType === "tablet" ? 12000 : 32000;
     const radius = 2.5;
     const positions = new Float32Array(count * 3);
     const scales = new Float32Array(count);
@@ -209,7 +209,12 @@ export default function StormBackground() {
     scene.add(group);
 
     // Ambient Atmosphere motes
-    const N = Math.round(CONFIG.atmoCount);
+    const N =
+      deviceType === "mobile"
+        ? 60
+        : deviceType === "tablet"
+        ? 150
+        : Math.round(CONFIG.atmoCount);
     const atmoPositions = new Float32Array(N * 3);
     const atmoSizes = new Float32Array(N);
     const atmoSeeds = new Float32Array(N);
@@ -384,7 +389,7 @@ export default function StormBackground() {
       camera.updateProjectionMatrix();
 
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(deviceType === "mobile" ? 1 : Math.min(window.devicePixelRatio, 2));
 
       finalComposer.setSize(width, height);
 

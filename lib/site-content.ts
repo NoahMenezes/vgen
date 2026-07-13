@@ -1,7 +1,7 @@
 /** Shared content — first-launch studio, personal project portfolio. */
 
 export const SITE = {
-  name: "Vgen",
+  name: "Vgen Studio",
   domain: "https://vgen.studio",
   email: "support@vgen.studio",
   whatsapp: "918421012788",

@@ -25,8 +25,8 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://vgen.studio"),
   title: {
     default:
-      "Vgen | Web Development, AI Automation & Content Agency in Goa",
-    template: "%s | Vgen",
+      "Vgen Studio | Web Development, AI Automation & Content Agency in Goa",
+    template: "%s | Vgen Studio",
   },
   description:
     "Vgen is a newly launched digital production studio in Goa: Next.js web development, AI agent automation, and content creation. Personal portfolio work while we open for first clients.",

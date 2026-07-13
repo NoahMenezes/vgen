@@ -4,7 +4,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": "https://vgen.studio/#organization",
-      name: "Vgen",
+      name: "Vgen Studio",
       url: "https://vgen.studio",
       email: "support@vgen.studio",
       logo: "https://vgen.studio/og.png",
@@ -18,7 +18,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": "https://vgen.studio/#local",
-      name: "Vgen",
+      name: "Vgen Studio",
       image: "https://vgen.studio/og.png",
       url: "https://vgen.studio",
       email: "support@vgen.studio",
@@ -40,9 +40,9 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://vgen.studio/#website",
       url: "https://vgen.studio",
-      name: "Vgen",
+      name: "Vgen Studio",
       description:
-        "Vgen is a newly launched digital production studio in Goa for web development, AI agent automation, and content creation.",
+        "Vgen Studio is a newly launched digital production studio in Goa for web development, AI agent automation, and content creation.",
       publisher: { "@id": "https://vgen.studio/#organization" },
       inLanguage: "en",
     },

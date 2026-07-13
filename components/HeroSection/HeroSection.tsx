@@ -57,16 +57,49 @@ const CONTENT_WORK: WorkItem[] = [
 ];
 
 function YoutubeEmbed({ item }: { item: WorkItem }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    setIsPlaying(false);
+  }, [item.id]);
+
   if (item.youtubeId) {
+    if (isPlaying) {
+      return (
+        <iframe
+          title={item.title}
+          src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0&autoplay=1`}
+          className="absolute inset-0 h-full w-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      );
+    }
+
+    const thumbnailSrc = `https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg`;
+
     return (
-      <iframe
-        title={item.title}
-        src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0`}
-        className="absolute inset-0 h-full w-full border-0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowFullScreen
-        loading="lazy"
-      />
+      <div
+        onClick={() => setIsPlaying(true)}
+        className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center cursor-pointer select-none group"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.8)), url(${thumbnailSrc})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/10 group-hover:border-white/40 z-10">
+          <Play className="h-7 w-7 text-white/70 group-hover:text-white transition-colors" fill="currentColor" />
+        </div>
+        <div className="space-y-2 z-10">
+          <p className="font-serif-headline text-xl text-white/90 md:text-2xl transition-transform duration-300 group-hover:translate-y-[-2px]">
+            {item.title}
+          </p>
+          <p className="max-w-md text-xs tracking-wide text-white/40 font-sans">
+            Click to play project showcase
+          </p>
+        </div>
+      </div>
     );
   }
 
@@ -246,7 +279,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
   return (
     <div className={`${styles.heroWrapper} ${isVisible ? styles.visible : ""}`}>
       {/* Three.js Storm Particles Background */}
-      <StormBackground />
+      {isVisible && <StormBackground />}
       {/* SECTION 1: Minimal Centered Landing */}
       <section
         ref={landingSectionRef}
@@ -257,7 +290,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
             Vgen
           </p>
           <h1 className="sr-only">
-            Vgen — Web Development, AI Automation &amp; Content Agency in Goa
+            Vgen Studio — Web Development, AI Automation &amp; Content Agency in Goa
           </h1>
           <p className={styles.subtitle}>Web · App · AI Agent Services</p>
         </div>

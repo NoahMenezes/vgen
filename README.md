@@ -19,7 +19,6 @@
       </feMerge>
     </filter>
   </defs>
-  <!-- Floating background particles -->
   <circle cx="100" cy="60" r="2" fill="#ff2d6b" opacity="0.6">
     <animate attributeName="cy" values="60;40;60" dur="4s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite"/>
@@ -41,32 +40,25 @@
     <animate attributeName="cx" values="500;520;500" dur="7s" repeatCount="indefinite"/>
     <animate attributeName="cy" values="230;210;230" dur="3s" repeatCount="indefinite"/>
   </circle>
-  <!-- Main Title -->
   <text x="400" y="120" text-anchor="middle" font-family="Georgia, serif" font-size="72" font-weight="400" letter-spacing="8" fill="url(#grad1)" filter="url(#glow)">
     Vgen
     <animate attributeName="letter-spacing" values="8;12;8" dur="5s" repeatCount="indefinite"/>
   </text>
-  <!-- Subtitle -->
-  <text x="400" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="300" letter-spacing="6" fill="#a1a1aa" text-transform="uppercase">
-    Next-Generation Visual Synthesis
+  <text x="400" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="300" letter-spacing="6" fill="#a1a1aa">
+    Web · AI Automation · Content Creation
   </text>
-  <!-- Tagline pills -->
   <rect x="180" y="200" rx="20" ry="20" width="120" height="32" fill="none" stroke="#ff2d6b" stroke-width="1" opacity="0.8">
     <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
   </rect>
   <text x="240" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#ff2d6b" letter-spacing="2">Web</text>
-
   <rect x="340" y="200" rx="20" ry="20" width="120" height="32" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.8">
     <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
   </rect>
-  <text x="400" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#06b6d4" letter-spacing="2">App</text>
-
+  <text x="400" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#06b6d4" letter-spacing="2">AI Agents</text>
   <rect x="500" y="200" rx="20" ry="20" width="120" height="32" fill="none" stroke="#a855f7" stroke-width="1" opacity="0.8">
     <animate attributeName="opacity" values="0.6;1;0.6" dur="3.5s" repeatCount="indefinite"/>
   </rect>
-  <text x="560" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#a855f7" letter-spacing="2">AI Agents</text>
-
-  <!-- Animated line under header -->
+  <text x="560" y="221" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#a855f7" letter-spacing="2">Content</text>
   <line x1="200" y1="255" x2="600" y2="255" stroke="url(#grad1)" stroke-width="1" opacity="0.5">
     <animate attributeName="x1" values="200;300;200" dur="6s" repeatCount="indefinite"/>
     <animate attributeName="x2" values="600;500;600" dur="6s" repeatCount="indefinite"/>
@@ -75,15 +67,14 @@
 
 <br/>
 
-<!-- Animated tech badges -->
-<a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16" style="display:inline-block;transition:transform 0.3s" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"/></a>
+<a href="https://nextjs.org"><img src="https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16"/></a>
 <a href="https://react.dev"><img src="https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19"/></a>
 <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5"/></a>
 <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/Tailwind_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind v4"/></a>
 <a href="https://threejs.org"><img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js"/></a>
 <a href="https://gsap.com"><img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=black" alt="GSAP"/></a>
 <a href="https://www.framer.com/motion"><img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion"/></a>
-<a href="https://lenis.studiofreight.com"><img src="https://img.shields.io/badge/Lenis-8B5CF6?style=for-the-badge&logo=&logoColor=white" alt="Lenis"/></a>
+<a href="https://lenis.darkroom.engineering"><img src="https://img.shields.io/badge/Lenis-8B5CF6?style=for-the-badge&logoColor=white" alt="Lenis"/></a>
 
 </div>
 
@@ -91,56 +82,25 @@
 
 ---
 
-**Vgen** is a modern production collective and digital agency specializing in **Web Development, App Development, and AI Agent integrations**. This Next.js 16 application serves as the agency's flagship marketing website — a visually immersive, animation-rich single-page experience featuring a Three.js-powered particle storm, GSAP scroll-triggered reveals, a curvy animated service timeline with chromatic beam, and Lenis-powered smooth scrolling.
+**Vgen** is a newly launched digital production studio based in **Goa, India**, specializing in **Web Development, AI Agent Automation, and Content Creation**. This Next.js 16 application is the studio's flagship marketing website — a visually immersive, multi-page experience featuring a Three.js particle storm, GSAP scroll-triggered reveals, video carousels with mobile-optimized assets, a custom Border Beam animation, and full SEO optimization including JSON-LD structured data, a sitemap, and robots.txt.
+
+> 🌐 **Live:** [vgen.studio](https://vgen.studio)  
+> 📬 **Contact:** support@vgen.studio  
+> 📱 **WhatsApp:** +91 84210 12788
 
 ---
 
 ## ✨ Features
 
-<div align="center">
-
-<!-- Animated Feature SVG -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 140" width="100%" style="max-width:700px">
-  <defs>
-    <linearGradient id="fg1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff2d6b"/>
-      <stop offset="100%" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <!-- Feature cards -->
-  <rect x="10" y="10" rx="16" ry="16" width="210" height="120" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="115" y="45" text-anchor="middle" font-family="Arial" font-size="28" fill="#ff2d6b">🎨</text>
-  <text x="115" y="75" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff" font-weight="600">Three.js Storm</text>
-  <text x="115" y="95" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">50K particles, GLSL</text>
-  <rect x="10" y="10" rx="16" ry="16" width="210" height="120" fill="none" stroke="#ff2d6b" stroke-width="1.5" opacity="0">
-    <animate attributeName="opacity" values="0;0.6;0" dur="3s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="245" y="10" rx="16" ry="16" width="210" height="120" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="350" y="45" text-anchor="middle" font-family="Arial" font-size="28" fill="#06b6d4">🔄</text>
-  <text x="350" y="75" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff" font-weight="600">Scroll Animations</text>
-  <text x="350" y="95" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">GSAP + Framer Motion</text>
-  <rect x="245" y="10" rx="16" ry="16" width="210" height="120" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0">
-    <animate attributeName="opacity" values="0;0;0.6;0" dur="4s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="480" y="10" rx="16" ry="16" width="210" height="120" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="585" y="45" text-anchor="middle" font-family="Arial" font-size="28" fill="#a855f7">⚡</text>
-  <text x="585" y="75" text-anchor="middle" font-family="Arial" font-size="13" fill="#fff" font-weight="600">Smooth Scroll</text>
-  <text x="585" y="95" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">Lenis integration</text>
-  <rect x="480" y="10" rx="16" ry="16" width="210" height="120" fill="none" stroke="#a855f7" stroke-width="1.5" opacity="0">
-    <animate attributeName="opacity" values="0;0;0;0.6;0" dur="5s" repeatCount="indefinite"/>
-  </rect>
-</svg>
-
-</div>
-
-- **🌀 Three.js Particle Storm** — 50K GPU-accelerated particles with custom GLSL shaders, cursor repel, scroll-driven explosion
-- **📜 GSAP ScrollTrigger** — Word-by-word reveals, clip-path transitions, sticky pinned panels, horizontal scroll track
-- **🎭 Framer Motion** — Services timeline with color-cycling beam, staggered contact section reveals
+- **🌀 Three.js Particle Storm** — GPU-accelerated particles with custom GLSL shaders, cursor repel, and scroll-driven explosion
+- **📜 GSAP ScrollTrigger** — Word-by-word scroll reveals, clip-path transitions, pinned panels
+- **🎭 Framer Motion** — Staggered reveals, color-cycling beam, contact section animations
 - **💨 Lenis Smooth Scroll** — Damped exponential easing with GSAP ticker synchronization
-- **🎯 Device Detection** — 86 device profiles, adaptive particle counts and layouts
-- **📱 Fully Responsive** — Fluid typography with `clamp()`, mobile-optimized team carousel and contact form
+- **🎬 Dual Video Carousels** — Hardware-accelerated playback with mobile/desktop adaptive assets
+- **✨ Border Beam Effect** — Custom rotating conic-gradient animation on carousel controls
+- **📱 Fully Responsive** — Fluid typography, mobile-optimized layouts, adaptive video assets
+- **🔍 SEO-Optimized** — JSON-LD structured data (Organization + WebSite), `sitemap.ts`, `robots.ts`, OpenGraph & Twitter cards, canonical URLs
+- **🖼️ Optimized Assets** — Team portraits converted to `.webp` via `next/image` with AVIF/WebP format negotiation
 
 ---
 
@@ -159,97 +119,104 @@ bun run lint       # Run ESLint
 
 ```
 vgen/
-├── app/                          # Next.js App Router
-│   ├── layout.tsx                # Root layout — fonts, metadata, SmoothScroll
-│   ├── page.tsx                  # Home page → renders LogoIntro
-│   └── globals.css               # Tailwind v4 + custom properties
+├── app/
+│   ├── layout.tsx                    # Root layout — fonts (Geist, Playfair Display), metadata, SmoothScroll, JsonLd
+│   ├── page.tsx                      # Home page — renders LogoIntro
+│   ├── globals.css                   # Tailwind v4 base + custom CSS properties
+│   ├── robots.ts                     # Dynamic robots.txt
+│   ├── sitemap.ts                    # Dynamic XML sitemap
+│   └── (site)/                       # Route group — secondary pages with StudioNav + SiteFooter
+│       ├── layout.tsx                # Site layout (nav + footer shell)
+│       ├── about/page.tsx            # About page — studio story + team grid
+│       ├── contact/page.tsx          # Contact page — form + WhatsApp CTA
+│       ├── faq/page.tsx              # FAQ page — FaqList component
+│       ├── privacy/page.tsx          # Privacy policy
+│       ├── terms/page.tsx            # Terms of service
+│       ├── services/
+│       │   ├── page.tsx              # Services index — all three service cards
+│       │   └── [slug]/page.tsx       # Dynamic service detail (web / ai / content)
+│       └── work/
+│           ├── page.tsx              # Work/portfolio index
+│           └── [slug]/page.tsx       # Dynamic case study detail
 ├── components/
-│   ├── LogoIntro/                # Page orchestrator, intro sequence, burger menu
-│   ├── HeroSection/              # Landing, horizontal track, team carousel, services
-│   │   ├── StormBackground.tsx    # Three.js particle storm (473 lines)
-│   │   ├── ScrollReveal.tsx       # Word-by-word scroll reveal
-│   │   └── TeamCarousel           # Inline expand-on-hover team cards
-│   ├── AboutSection/             # Mission + sticky pillar cards
-│   ├── ContactSection/           # WhatsApp-integrated contact form
-│   ├── FlowingMenu/              # Marquee overlay navigation
-│   ├── common/SmoothScroll.tsx   # Lenis + GSAP integration
-│   └── DeviceLogic/              # 86-device detection database + hook
-├── hooks/useResponsive.ts        # Device detection re-export
-└── public/                       # Team headshots (JPEG)
+│   ├── HeroSection/                  # Home page orchestrator
+│   │   ├── HeroSection.tsx           # Landing, video carousels, team section, FAQ, contact section
+│   │   ├── StormBackground.tsx       # Three.js particle storm (GPU-accelerated)
+│   │   └── ScrollReveal.tsx          # Word-by-word scroll reveal animation
+│   ├── LogoIntro/                    # Animated intro sequence + burger menu navigation
+│   │   ├── LogoIntro.tsx
+│   │   └── LogoIntro.module.css
+│   ├── StudioNav/                    # Top navigation bar for secondary (site) pages
+│   │   ├── StudioNav.tsx
+│   │   ├── StudioNav.module.css
+│   │   └── index.ts
+│   ├── TeamGrid/                     # Reusable team member grid (used on home + about)
+│   │   ├── TeamGrid.tsx
+│   │   └── index.ts
+│   ├── PillarsSection/               # Three service pillars display component
+│   │   ├── PillarsSection.tsx
+│   │   └── index.ts
+│   ├── AboutSection/                 # Mission statement component
+│   │   └── AboutSection.tsx
+│   ├── ContactSection/               # WhatsApp-integrated contact form
+│   │   └── ContactSection.tsx
+│   ├── FlowingMenu/                  # Marquee overlay navigation
+│   ├── seo/
+│   │   └── JsonLd.tsx                # JSON-LD structured data (Organization + WebSite schemas)
+│   ├── site/                         # Shared components for secondary pages
+│   │   ├── SiteFooter.tsx            # Global footer with nav links and social links
+│   │   ├── PageHero.tsx              # Reusable page hero banner
+│   │   ├── CtaBand.tsx               # Call-to-action strip
+│   │   ├── ContactForm.tsx           # Full contact form component
+│   │   ├── FaqList.tsx               # FAQ accordion list
+│   │   ├── YoutubeSlot.tsx           # Embedded YouTube player for case studies
+│   │   ├── site.module.css           # Styles for all site/* components
+│   │   └── index.ts
+│   ├── common/
+│   │   └── SmoothScroll.tsx          # Lenis + GSAP smooth scroll integration
+│   ├── DeviceLogic/                  # 86-profile device detection database + hook
+│   └── ui/                           # Shared UI primitives (shadcn-based)
+├── lib/
+│   └── site-content.ts               # Central content store — SITE config, SERVICES, CASE_STUDIES, TEAM_MEMBERS, NAV_LINKS, AGENCY_PILLARS, GLOBAL_FAQS
+├── hooks/
+│   └── useResponsive.ts              # Device detection re-export
+└── public/
+    ├── *.webp                         # Team portraits (Jared1, Noah, Piyush, Vibhu, Kaarthikeya)
+    └── og.png                         # OpenGraph social share image
 ```
 
 ---
 
-## 🧩 Component Architecture
+## 🧩 Content Architecture
 
-<div align="center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="100%" style="max-width:700px">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#555"/>
-    </marker>
-    <linearGradient id="boxGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1a1a2e"/>
-      <stop offset="100%" stop-color="#16213e"/>
-    </linearGradient>
-  </defs>
-  <!-- Root -->
-  <rect x="250" y="10" rx="12" ry="12" width="200" height="40" fill="url(#boxGrad1)" stroke="#ff2d6b" stroke-width="1.5"/>
-  <text x="350" y="35" text-anchor="middle" font-family="monospace" font-size="13" fill="#fff" font-weight="bold">layout.tsx</text>
-  <line x1="350" y1="50" x2="350" y2="70" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <!-- LogoIntro -->
-  <rect x="250" y="70" rx="12" ry="12" width="200" height="40" fill="#1a1a2e" stroke="#06b6d4" stroke-width="1.5">
-    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
-  </rect>
-  <text x="350" y="95" text-anchor="middle" font-family="monospace" font-size="13" fill="#fff" font-weight="bold">LogoIntro</text>
-  <!-- Branches -->
-  <line x1="250" y1="90" x2="150" y2="130" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="450" y1="90" x2="550" y2="130" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="350" y1="110" x2="350" y2="130" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="150" y1="130" x2="150" y2="150" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="550" y1="130" x2="550" y2="150" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <!-- HeroSection -->
-  <rect x="50" y="150" rx="12" ry="12" width="200" height="40" fill="#1a1a2e" stroke="#22c55e" stroke-width="1.5"/>
-  <text x="150" y="175" text-anchor="middle" font-family="monospace" font-size="12" fill="#fff">HeroSection</text>
-  <!-- AboutSection -->
-  <rect x="250" y="150" rx="12" ry="12" width="200" height="40" fill="#1a1a2e" stroke="#a855f7" stroke-width="1.5">
-    <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2.5s" repeatCount="indefinite"/>
-  </rect>
-  <text x="350" y="175" text-anchor="middle" font-family="monospace" font-size="12" fill="#fff">AboutSection</text>
-  <!-- ContactSection -->
-  <rect x="450" y="150" rx="12" ry="12" width="200" height="40" fill="#1a1a2e" stroke="#ec4899" stroke-width="1.5"/>
-  <text x="550" y="175" text-anchor="middle" font-family="monospace" font-size="12" fill="#fff">ContactSection</text>
-  <!-- Sub-components -->
-  <line x1="150" y1="190" x2="150" y2="210" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="350" y1="190" x2="350" y2="210" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="550" y1="190" x2="550" y2="210" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <!-- Sub items -->
-  <rect x="30" y="210" rx="8" ry="8" width="100" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="80" y="230" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">StormBg</text>
-  <rect x="150" y="210" rx="8" ry="8" width="100" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="200" y="230" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">ScrollReveal</text>
-  <rect x="300" y="210" rx="8" ry="8" width="100" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="350" y="230" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">FlowingMenu</text>
-  <rect x="500" y="210" rx="8" ry="8" width="100" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="550" y="230" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">SmoothScroll</text>
-  <!-- Bottom row -->
-  <line x1="80" y1="240" x2="80" y2="270" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="350" y1="240" x2="350" y2="270" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="550" y1="240" x2="550" y2="270" stroke="#555" stroke-width="1" marker-end="url(#arrow)"/>
-  <rect x="10" y="270" rx="8" ry="8" width="140" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="80" y="290" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">useDeviceDetection</text>
-  <rect x="280" y="270" rx="8" ry="8" width="140" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="350" y="290" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">DeviceProfiles</text>
-  <rect x="480" y="270" rx="8" ry="8" width="140" height="30" fill="#0d0d0d" stroke="#333" stroke-width="1"/>
-  <text x="550" y="290" text-anchor="middle" font-family="monospace" font-size="9" fill="#999">useResponsive</text>
-  <!-- Animated glow dot -->
-  <circle cx="350" cy="335" r="4" fill="#ff2d6b">
-    <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="350" y="360" text-anchor="middle" font-family="Arial" font-size="10" fill="#666">~2,700 lines TypeScript/TSX</text>
-</svg>
-</div>
+All shared content lives in **`lib/site-content.ts`** as typed exports:
+
+| Export | Description |
+|--------|-------------|
+| `SITE` | Studio constants — domain, email, WhatsApp, social handles, tagline |
+| `SERVICES` | Full data for Web, AI, and Content services (pillars, outcomes, process, FAQs) |
+| `CASE_STUDIES` | Portfolio entries with YouTube IDs, live URLs, stack, and descriptions |
+| `TEAM_MEMBERS` | Team member profiles — name, role, bio, image path, social links |
+| `NAV_LINKS` | Top-level navigation routes |
+| `AGENCY_PILLARS` | Three service pillars with labels, colors, and links |
+| `GLOBAL_FAQS` | Shared FAQ entries used across home and FAQ pages |
+
+---
+
+## 🌐 Pages & Routes
+
+| Route | Page | Description |
+|-------|------|-------------|
+| `/` | Home | Full single-page experience (intro, hero, videos, team, FAQ, contact) |
+| `/about` | About | Studio story, mission, and team grid |
+| `/work` | Work | Portfolio index — all case studies |
+| `/work/[slug]` | Case Study | Individual case study with YouTube embed and details |
+| `/services` | Services | Overview of all three services |
+| `/services/[slug]` | Service Detail | Full page for `web`, `ai`, or `content` |
+| `/faq` | FAQ | Frequently asked questions |
+| `/contact` | Contact | Contact form + WhatsApp CTA |
+| `/privacy` | Privacy Policy | Privacy policy page |
+| `/terms` | Terms | Terms of service page |
 
 ---
 
@@ -257,10 +224,11 @@ vgen/
 
 | Engine | Usage | Key Features |
 |--------|-------|-------------|
-| **GSAP + ScrollTrigger** | Primary scroll engine | Clip-path wipes, pinned panels, word reveals, marquee loops |
-| **Framer Motion** | Declarative | Color-cycling beam (`useTransform`), staggered reveals |
+| **GSAP + ScrollTrigger** | Primary scroll engine | Word reveals, clip-path wipes, pinned panels, marquee loops |
+| **Framer Motion** | Declarative UI animation | Color-cycling beam (`useTransform`), staggered reveals |
 | **Lenis** | Smooth scroll | Damped exponential easing, GSAP ticker sync |
-| **CSS Transitions** | State changes | Logo intro (1.8s), burger menu (0.4s), team cards (600ms) |
+| **CSS Transitions** | State changes | Logo intro, burger menu, team card hovers, video carousel transitions |
+| **Border Beam** | Carousel controls | Rotating `conic-gradient` mask animation |
 
 **Custom easing:** `cubic-bezier(0.16, 1, 0.3, 1)` — used across all major transitions for a signature springy-smooth feel.
 
@@ -268,52 +236,23 @@ vgen/
 
 ## 🌩️ Three.js Storm Background
 
-<div align="center">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="100%" style="max-width:600px">
-  <defs>
-    <radialGradient id="orb">
-      <stop offset="0%" stop-color="#6a0a2a"/>
-      <stop offset="50%" stop-color="#ff2d6b"/>
-      <stop offset="100%" stop-color="#ffd36b"/>
-    </radialGradient>
-  </defs>
-  <circle cx="300" cy="60" r="45" fill="none" stroke="#ff2d6b" stroke-width="0.5" opacity="0.3">
-    <animate attributeName="r" values="45;50;45" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="300" cy="60" r="35" fill="none" stroke="#ffd36b" stroke-width="0.5" opacity="0.2">
-    <animate attributeName="r" values="35;42;35" dur="5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="300" cy="60" r="25" fill="url(#orb)" opacity="0.6">
-    <animate attributeName="opacity" values="0.6;0.8;0.6" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Particles -->
-  <circle cx="250" cy="40" r="1.5" fill="#ff2d6b">
-    <animate attributeName="cx" values="250;300;250" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="40;30;40" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="350" cy="80" r="1" fill="#ffd36b">
-    <animate attributeName="cx" values="350;280;350" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="cy" values="80;60;80" dur="4s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="270" cy="70" r="1.2" fill="#06b6d4">
-    <animate attributeName="cx" values="270;320;270" dur="5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="340" cy="45" r="0.8" fill="#a855f7">
-    <animate attributeName="cy" values="45;65;45" dur="3.5s" repeatCount="indefinite"/>
-  </circle>
-  <!-- Labels -->
-  <text x="80" y="110" text-anchor="middle" font-family="monospace" font-size="9" fill="#666">50K particles</text>
-  <text x="200" y="110" text-anchor="middle" font-family="monospace" font-size="9" fill="#666">3-stop color gradient</text>
-  <text x="340" y="110" text-anchor="middle" font-family="monospace" font-size="9" fill="#666">Cursor repel</text>
-  <text x="470" y="110" text-anchor="middle" font-family="monospace" font-size="9" fill="#666">Scroll explosion</text>
-</svg>
-</div>
-
-- **50,000 particles** distributed on a sphere (Marsaglia method), biased toward outer shell
-- **Custom GLSL shaders** — wobble, swirl, blow-up, color gradient (core→mid→rim)
+- **GPU-accelerated particles** distributed on a sphere (Marsaglia method), biased toward outer shell
+- **Custom GLSL shaders** — wobble, swirl, blow-up, 3-stop color gradient (core → mid → rim)
 - **Post-processing** — EffectComposer with flame/halo color overlay
 - **Scroll response** — Camera dolly, particle explosion, group scale/rotation
 - **Mouse response** — Parallax camera shift, particle repel with activity fade
+
+---
+
+## 🎥 Video Carousel System
+
+The home page features two independent video sliders:
+
+- **Section 1** — Horizontal video carousel with navigation arrows and a Border Beam control bar
+- **Section 2** — Secondary content carousel
+- **Device-adaptive assets** — Mobile devices receive `*_mobile.mp4` variants; desktops load full-quality files
+- **`object-fit: contain`** scaling strategy — videos display without cropping across all viewports
+- **Hardware-accelerated playback** — `playsInline`, `muted`, `autoPlay` with `loop` for seamless looping
 
 ---
 
@@ -327,7 +266,55 @@ vgen/
 | `xl` | 1280px | Desktops |
 | `2xl` | 1536px | Large monitors |
 
-**Device detection** matches against 86 known device profiles (iPhone, Galaxy, Pixel, iPad, MacBook, etc.) with intelligent fallback breakpoints. Particle counts scale: 15K (mobile) / 30K (tablet) / 50K (desktop).
+Device detection matches against **86 known device profiles** (iPhone, Galaxy, Pixel, iPad, MacBook, etc.) with intelligent fallback breakpoints.
+
+---
+
+## 🔍 SEO & Structured Data
+
+- **JSON-LD** — `Organization` and `WebSite` schemas injected via `JsonLd.tsx` in the root layout
+- **`sitemap.ts`** — Dynamically generates an XML sitemap covering all static and dynamic routes
+- **`robots.ts`** — Dynamically generates `robots.txt` allowing all crawlers with a sitemap pointer
+- **OpenGraph + Twitter Cards** — Full social preview metadata with `/og.png`
+- **Canonical URLs** — Set per-page via Next.js `metadata.alternates.canonical`
+- **Security headers** — `X-Frame-Options`, `X-Content-Type-Options`, `Strict-Transport-Security`, `Referrer-Policy`, `Permissions-Policy` applied globally in `next.config.ts`
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technology |
+|----------|-----------|
+| **Framework** | Next.js 16.2.9 (App Router, Turbopack) |
+| **UI Library** | React 19 |
+| **Language** | TypeScript 5 |
+| **Styling** | Tailwind CSS v4 |
+| **3D / WebGL** | Three.js 0.185 |
+| **Animation** | GSAP 3.15, Framer Motion 12, Lenis 1.3 |
+| **Icons** | Lucide React |
+| **UI Primitives** | shadcn/ui (Base UI), class-variance-authority |
+| **Fonts** | Geist Sans, Geist Mono, Playfair Display (Google Fonts via `next/font`) |
+| **Image Optimization** | `next/image` — AVIF + WebP format negotiation |
+| **Runtime** | Bun |
+| **Linting** | ESLint 9 |
+
+---
+
+## 🔧 Configuration
+
+```ts
+// next.config.ts
+const nextConfig: NextConfig = {
+  turbopack: { root: path.resolve(...) },   // Suppress lockfile root warnings
+  images: { formats: ["image/avif", "image/webp"] },
+  async headers() { /* Security headers on all routes */ }
+};
+```
+
+```json
+// tsconfig.json — strict mode, @/ path alias
+{ "compilerOptions": { "strict": true, "paths": { "@/*": ["./*"] } } }
+```
 
 ---
 
@@ -335,93 +322,17 @@ vgen/
 
 | Name | Role | Links |
 |------|------|-------|
-| **Noah Menezes** | Developer | [Instagram](https://www.instagram.com/noah_menezes09/) · [LinkedIn](https://www.linkedin.com/in/noah-menezes-26066a351/) |
-| **Vibhu Porobo** | SEO Specialist | [Instagram](https://www.instagram.com/vibhuporobo/) · [LinkedIn](https://www.linkedin.com/in/vibhu-porobo-a26521338/) |
-| **Jared Furtado** | Founder & Sales Executive | [LinkedIn](https://www.linkedin.com/in/jared-furtado/) |
-| **Piyush Prajapat** | Sales Executive & Content Designer | [Instagram](https://www.instagram.com/piyush.ing19/) · [LinkedIn](https://www.linkedin.com/in/piyush-prajapat/) |
+| **Jared Furtado** | Founder & SEO/GEO Strategist | [LinkedIn](https://www.linkedin.com/in/jared-furtado/) |
+| **Piyush Prajapat** | Co-Founder & Content Designer | [Instagram](https://www.instagram.com/piyush.ing19/) · [LinkedIn](https://www.linkedin.com/in/piyush-prajapat/) |
+| **Noah Menezes** | Automation Expert | [Instagram](https://www.instagram.com/noah_menezes09/) · [LinkedIn](https://www.linkedin.com/in/noah-menezes-26066a351/) |
+| **Vibhu Porobo** | Developer | [Instagram](https://www.instagram.com/vibhuporobo/) · [LinkedIn](https://www.linkedin.com/in/vibhu-porobo-a26521338/) |
 | **Gangavarapu Kaarthikeya** | Developer | [Instagram](https://www.instagram.com/kaarthikeya_450/) · [LinkedIn](https://www.linkedin.com/in/gangavarapu-kaarthikeya-836790324/) |
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 160" width="100%" style="max-width:650px">
-  <!-- Row 1 -->
-  <rect x="10" y="5" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="82" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Next.js 16</text>
-  <rect x="10" y="5" rx="8" ry="8" width="145" height="35" fill="none" stroke="#ff2d6b" stroke-width="1" opacity="0">
-    <animate attributeName="opacity" values="0;0.6;0" dur="4s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="170" y="5" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="242" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">React 19</text>
-  <rect x="170" y="5" rx="8" ry="8" width="145" height="35" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0">
-    <animate attributeName="opacity" values="0;0;0.6;0" dur="4.5s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="330" y="5" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="402" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">TypeScript 5</text>
-  <rect x="330" y="5" rx="8" ry="8" width="145" height="35" fill="none" stroke="#22c55e" stroke-width="1" opacity="0">
-    <animate attributeName="opacity" values="0;0;0;0.6;0" dur="5s" repeatCount="indefinite"/>
-  </rect>
-
-  <rect x="490" y="5" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="562" y="28" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Tailwind v4</text>
-
-  <!-- Row 2 -->
-  <rect x="10" y="50" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="82" y="73" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Three.js</text>
-  <rect x="170" y="50" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="242" y="73" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">GSAP 3.15</text>
-  <rect x="330" y="50" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="402" y="73" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Framer Motion</text>
-  <rect x="490" y="50" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="562" y="73" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Lenis</text>
-
-  <!-- Row 3 -->
-  <rect x="10" y="95" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="82" y="118" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Lucide React</text>
-  <rect x="170" y="95" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="242" y="118" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">ESLint 9</text>
-  <rect x="330" y="95" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="402" y="118" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Bun</text>
-  <rect x="490" y="95" rx="8" ry="8" width="145" height="35" fill="#111" stroke="#333" stroke-width="1"/>
-  <text x="562" y="118" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">Turbopack</text>
-</svg>
-
-</div>
-
----
-
-## 🔧 Configuration
-
-```ts
-// next.config.ts — minimal, all defaults
-const nextConfig: NextConfig = {};
-```
-
-```json
-// tsconfig.json — strict mode, @/ alias
-{ "compilerOptions": { "strict": true, "paths": { "@/*": ["./*"] } } }
-```
-
----
-
-## ⚠️ Known Caveats
-
-- **WhatsApp number** `919999999999` is a placeholder — replace before deploy
-- **`haloTexture`** in the post-processing shader is always `null` — harmless, produces no visible effect
-- **External images** from `picsum.photos` need `remotePatterns` config in production
-- **Three.js** (~550KB) is imported eagerly — consider `next/dynamic` with `ssr: false`
-- **Reduced motion** support (`prefers-reduced-motion`) not yet implemented
 
 ---
 
 ## 📄 License
 
-Private · All rights reserved © Vgen Agency
+Private · All rights reserved © Vgen Studio, Goa, India
 
 ---
 
@@ -467,6 +378,6 @@ Private · All rights reserved © Vgen Agency
 </svg>
 
 <br/>
-<sup><i>Built with Next.js 16 · React 19 · Three.js · GSAP · Framer Motion · Lenis · Tailwind CSS v4</i></sup>
+<sup><i>Built with Next.js 16 · React 19 · Three.js · GSAP · Framer Motion · Lenis · Tailwind CSS v4 · Bun</i></sup>
 
 </div>
