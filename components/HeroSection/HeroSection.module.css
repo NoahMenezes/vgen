@@ -5,6 +5,7 @@
   transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1),
               transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
+  will-change: opacity, transform;
 }
 
 .visible {
@@ -39,6 +40,7 @@
   align-items: center;
   gap: 16px;
   transition: background-color 0.5s ease;
+  will-change: transform, opacity;
 }
 
 .title {
@@ -362,6 +364,7 @@
   overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
   display: inline-block;
+  contain: layout paint;
 }
 
 .borderBeamContainer::before {

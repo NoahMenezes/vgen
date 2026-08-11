@@ -405,10 +405,36 @@ export default function StormBackground() {
     const mouseSmooth = { x: 0, y: 0 };
 
     let animationId: number;
+    let isPaused = false;
+
+    // Pause rAF when the browser tab is hidden to save GPU
+    const handleVisibilityChange = () => {
+      isPaused = document.hidden;
+      if (!isPaused) {
+        // Reset the delta clock to avoid a huge jump on resume
+        t0 = performance.now() / 1000;
+        animate();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    // Also pause when the canvas is scrolled off screen
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isPaused = !entry.isIntersecting;
+        if (!isPaused) {
+          t0 = performance.now() / 1000;
+          animate();
+        }
+      },
+      { rootMargin: '0px', threshold: 0 }
+    );
+    observer.observe(canvas);
 
     const Lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const animate = () => {
+      if (isPaused) return;   // don't schedule next frame while paused
       animationId = requestAnimationFrame(animate);
 
       // Scroll and mouse smoothing
@@ -462,6 +488,8 @@ export default function StormBackground() {
 
     return () => {
       cancelAnimationFrame(animationId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      observer.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseOut);
       window.removeEventListener("scroll", updateScroll);

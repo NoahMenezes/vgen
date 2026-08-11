@@ -22,6 +22,8 @@ export default function TeamGrid({ className = "" }: Props) {
                 alt={`${member.name}, ${member.role} at Vgen studio, Goa`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                priority={index === 0}
               />
             </div>
             <div className="px-2 pt-4 pb-2 flex justify-between items-start">

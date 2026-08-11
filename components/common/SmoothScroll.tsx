@@ -12,6 +12,14 @@ export default function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // Disable Lenis on touch-primary devices — native momentum scroll
+    // already feels great there and Lenis adds unnecessary overhead.
+    const isTouchPrimary =
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches;
+
+    if (isTouchPrimary) return;
+
     // Initialize Lenis smooth scroll
     const lenis = new Lenis({
       duration: 1.2,
@@ -30,7 +38,7 @@ export default function SmoothScroll() {
     const updateRaf = (time: number) => {
       lenis.raf(time * 1000);
     };
-    
+
     gsap.ticker.add(updateRaf);
     gsap.ticker.lagSmoothing(0);
 

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
 
 import './FlowingMenu.css';
@@ -28,6 +28,8 @@ interface MenuItemProps extends MenuItemData {
   borderColor: string;
   isFirst: boolean;
   onItemClick?: (e: React.MouseEvent<HTMLAnchorElement>, link: string) => void;
+  /** called when viewport width changes so marquee can recalculate */
+  onResize?: () => void;
 }
 
 const FlowingMenu: React.FC<FlowingMenuProps> = ({
@@ -40,8 +42,32 @@ const FlowingMenu: React.FC<FlowingMenuProps> = ({
   borderColor = '#fff',
   onItemClick
 }) => {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [viewportWidth, setViewportWidth] = useState(0);
+
+  // A single ResizeObserver on the outer wrapper — cheaper than N window listeners
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const ro = new ResizeObserver(() => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => setViewportWidth(el.offsetWidth), 150);
+    });
+    ro.observe(el);
+
+    // initial read
+    setViewportWidth(el.offsetWidth);
+
+    return () => {
+      ro.disconnect();
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
+
   return (
-    <div className="menu-wrap" style={{ backgroundColor: bgColor }}>
+    <div className="menu-wrap" style={{ backgroundColor: bgColor }} ref={wrapRef}>
       <nav className="menu">
         {items.map((item, idx) => (
           <MenuItem
@@ -54,6 +80,7 @@ const FlowingMenu: React.FC<FlowingMenuProps> = ({
             borderColor={borderColor}
             isFirst={idx === 0}
             onItemClick={onItemClick}
+            viewportWidth={viewportWidth}
           />
         ))}
       </nav>
@@ -61,7 +88,7 @@ const FlowingMenu: React.FC<FlowingMenuProps> = ({
   );
 };
 
-const MenuItem: React.FC<MenuItemProps> = ({
+const MenuItem: React.FC<MenuItemProps & { viewportWidth: number }> = ({
   link,
   text,
   image,
@@ -71,7 +98,8 @@ const MenuItem: React.FC<MenuItemProps> = ({
   marqueeTextColor,
   borderColor,
   isFirst,
-  onItemClick
+  onItemClick,
+  viewportWidth,
 }) => {
   const itemRef = useRef<HTMLDivElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
@@ -93,21 +121,20 @@ const MenuItem: React.FC<MenuItemProps> = ({
     return topEdgeDist < bottomEdgeDist ? 'top' : 'bottom';
   };
 
-  useEffect(() => {
-    const calculateRepetitions = () => {
-      if (!marqueeInnerRef.current) return;
-      const marqueeContent = marqueeInnerRef.current.querySelector('.marquee__part') as HTMLElement;
-      if (!marqueeContent) return;
-      const contentWidth = marqueeContent.offsetWidth;
-      const viewportWidth = window.innerWidth;
-      const needed = Math.ceil(viewportWidth / contentWidth) + 2;
-      setRepetitions(Math.max(4, needed));
-    };
+  // Recalculate repetitions whenever the parent notifies of a viewport change
+  const calculateRepetitions = useCallback(() => {
+    if (!marqueeInnerRef.current) return;
+    const marqueeContent = marqueeInnerRef.current.querySelector('.marquee__part') as HTMLElement;
+    if (!marqueeContent) return;
+    const contentWidth = marqueeContent.offsetWidth;
+    if (contentWidth === 0) return;
+    const needed = Math.ceil((viewportWidth || window.innerWidth) / contentWidth) + 2;
+    setRepetitions(Math.max(4, needed));
+  }, [viewportWidth]);
 
+  useEffect(() => {
     calculateRepetitions();
-    window.addEventListener('resize', calculateRepetitions);
-    return () => window.removeEventListener('resize', calculateRepetitions);
-  }, [text, image]);
+  }, [calculateRepetitions]);
 
   useEffect(() => {
     const setupMarquee = () => {

@@ -18,6 +18,27 @@ export interface DeviceState {
   isLandscape: boolean;
 }
 
+// Cheap breakpoint detection — no profile table needed.
+function classify(width: number, height: number): {
+  isMobile: boolean;
+  isTablet: boolean;
+  isLaptop: boolean;
+  isDesktop: boolean;
+  deviceType: DeviceType;
+} {
+  const isLandscape = width > height;
+  if (width < 640 || (isLandscape && height < 500)) {
+    return { isMobile: true, isTablet: false, isLaptop: false, isDesktop: false, deviceType: 'mobile' };
+  }
+  if (width < 1024) {
+    return { isMobile: false, isTablet: true, isLaptop: false, isDesktop: false, deviceType: 'tablet' };
+  }
+  if (width < 1440) {
+    return { isMobile: false, isTablet: false, isLaptop: true, isDesktop: false, deviceType: 'laptop' };
+  }
+  return { isMobile: false, isTablet: false, isLaptop: false, isDesktop: true, deviceType: 'desktop' };
+}
+
 export function useDeviceDetection(): DeviceState {
   const [state, setState] = useState<DeviceState>({
     isMobile: false,
@@ -33,72 +54,49 @@ export function useDeviceDetection(): DeviceState {
   });
 
   useEffect(() => {
-    const handleResize = () => {
+    let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const snapshot = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
       const isLandscape = width > height;
-
-      // Identify specific device based on dimensions
-      const exactDevice = getClosestDeviceProfile(width, height);
-      
-      // Determine device category
-      // Base logic falling back to exactDevice category if identified
-      let isMobile = false;
-      let isTablet = false;
-      let isLaptop = false;
-      let isDesktop = false;
-      let deviceType: DeviceType = 'desktop';
-
-      if (exactDevice) {
-        if (exactDevice.category === 'Apple iOS' || exactDevice.category === 'Android') {
-          isMobile = true;
-          deviceType = 'mobile';
-        } else if (exactDevice.category === 'Tablets') {
-          isTablet = true;
-          deviceType = 'tablet';
-        } else {
-          if (width >= 1440) {
-            isDesktop = true;
-            deviceType = 'desktop';
-          } else {
-            isLaptop = true;
-            deviceType = 'laptop';
-          }
-        }
-      } else {
-        // Fallback robust breakpoints matching standard dimensions
-        if (width < 640 || (isLandscape && height < 500)) {
-           isMobile = true;
-           deviceType = 'mobile';
-        } else if (width < 1024) {
-           isTablet = true;
-           deviceType = 'tablet';
-        } else if (width < 1440) {
-           isLaptop = true;
-           deviceType = 'laptop';
-        } else {
-           isDesktop = true;
-           deviceType = 'desktop';
-        }
-      }
+      const cats = classify(width, height);
 
       setState({
-        isMobile,
-        isTablet,
-        isLaptop,
-        isDesktop,
-        deviceType,
+        ...cats,
         windowWidth: width,
         windowHeight: height,
         isMounted: true,
-        currentDevice: exactDevice,
+        currentDevice: null,        // resolved lazily below
         isLandscape,
       });
+
+      // Resolve exact device profile in a debounced, non-blocking way
+      // so it never blocks the resize path.
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        const profile = getClosestDeviceProfile(width, height);
+        setState((prev) => ({ ...prev, currentDevice: profile }));
+      }, 300);
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    // Initial read
+    snapshot();
+
+    // Use a debounced resize listener — avoid re-classifying on every pixel
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    const onResize = () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(snapshot, 150);
+    };
+
+    window.addEventListener('resize', onResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      if (debounceTimer) clearTimeout(debounceTimer);
+    };
   }, []);
 
   return state;

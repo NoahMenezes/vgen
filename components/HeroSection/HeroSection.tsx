@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -82,12 +83,19 @@ function YoutubeEmbed({ item }: { item: WorkItem }) {
       <div
         onClick={() => setIsPlaying(true)}
         className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center cursor-pointer select-none group"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.8)), url(${thumbnailSrc})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
       >
+        {/* Thumbnail as a real img so browsers can lazy-load / cache it */}
+        <Image
+          src={thumbnailSrc}
+          alt={item.title}
+          fill
+          unoptimized   // external domain, no Next.js optimisation needed
+          loading="lazy"
+          className="object-cover"
+          style={{ filter: "brightness(0.4)" }}
+        />
+        {/* gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/70 pointer-events-none" />
         <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/10 group-hover:border-white/40 z-10">
           <Play className="h-7 w-7 text-white/70 group-hover:text-white transition-colors" fill="currentColor" />
         </div>
