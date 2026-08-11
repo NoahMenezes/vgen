@@ -18,7 +18,7 @@ export default function CtaBand({
         <p className={styles.ctaBandText}>{text}</p>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-        <Link href="/contact" className={styles.cta}>
+        <Link href="/contact" prefetch={false} className={styles.cta}>
           Contact us
         </Link>
         <a

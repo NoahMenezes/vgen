@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Play } from "lucide-react";
 import styles from "./site.module.css";
 
@@ -26,18 +27,28 @@ export default function YoutubeSlot({ title, youtubeId }: Props) {
       );
     }
 
-    const thumbnailSrc = `https://img.youtube.com/vi/${youtubeId}/maxresdefault.jpg`;
+    const thumbnailSrc = `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`;
 
     return (
       <div className={styles.videoFrame}>
         <div
           onClick={() => setIsPlaying(true)}
-          className="relative w-full h-full flex flex-col items-center justify-center cursor-pointer select-none group overflow-hidden bg-cover bg-center"
-          style={{
-            backgroundImage: `linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url(${thumbnailSrc})`,
-            height: "100%",
-          }}
+          className="relative w-full h-full flex flex-col items-center justify-center cursor-pointer select-none group overflow-hidden"
+          style={{ height: "100%" }}
         >
+          {/* Next.js Image for proper lazy-loading and caching instead of
+              a CSS background-image that the browser cannot lazy-load. */}
+          <Image
+            src={thumbnailSrc}
+            alt={title}
+            fill
+            unoptimized  // external domain — bypass Next.js image optimisation
+            loading="lazy"
+            className="object-cover"
+            style={{ filter: "brightness(0.45)" }}
+          />
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/60 pointer-events-none" />
           <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/10 group-hover:border-white/40 z-10">
             <Play className="h-7 w-7 text-white/70 group-hover:text-white transition-colors" fill="currentColor" />
           </div>

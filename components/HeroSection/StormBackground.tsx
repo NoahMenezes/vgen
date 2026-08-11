@@ -433,9 +433,18 @@ export default function StormBackground() {
 
     const Lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-    const animate = () => {
+    // Frame-rate cap: 30 fps on mobile, uncapped on desktop.
+    // This halves the GPU time on low-power devices where TBT is worst.
+    const TARGET_FRAME_MS = deviceType === 'mobile' ? 1000 / 30 : 0;
+    let lastFrameTime = 0;
+
+    const animate = (now: number = 0) => {
       if (isPaused) return;   // don't schedule next frame while paused
       animationId = requestAnimationFrame(animate);
+
+      // Skip frame if we haven't waited long enough (mobile throttle)
+      if (TARGET_FRAME_MS > 0 && now - lastFrameTime < TARGET_FRAME_MS) return;
+      lastFrameTime = now;
 
       // Scroll and mouse smoothing
       scrollSmooth = Lerp(scrollSmooth, scrollTarget, 0.10);

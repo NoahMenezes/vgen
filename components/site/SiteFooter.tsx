@@ -20,16 +20,16 @@ export default function SiteFooter() {
           <span className={styles.footerLabel}>Explore</span>
           <ul className={styles.footerList}>
             <li>
-              <Link href="/work">Work</Link>
+              <Link href="/work" prefetch={false}>Work</Link>
             </li>
             <li>
-              <Link href="/about">About</Link>
+              <Link href="/about" prefetch={false}>About</Link>
             </li>
             <li>
-              <Link href="/faq">FAQ</Link>
+              <Link href="/faq" prefetch={false}>FAQ</Link>
             </li>
             <li>
-              <Link href="/contact">Contact</Link>
+              <Link href="/contact" prefetch={false}>Contact</Link>
             </li>
           </ul>
         </div>
@@ -39,7 +39,7 @@ export default function SiteFooter() {
           <ul className={styles.footerList}>
             {Object.values(SERVICES).map((s) => (
               <li key={s.slug}>
-                <Link href={s.href}>{s.shortTitle}</Link>
+                <Link href={s.href} prefetch={false}>{s.shortTitle}</Link>
               </li>
             ))}
           </ul>
@@ -83,8 +83,8 @@ export default function SiteFooter() {
           © {year} Vgen. {SITE.location}.
         </span>
         <span style={{ display: "flex", gap: "1.25rem" }}>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
+          <Link href="/privacy" prefetch={false}>Privacy</Link>
+          <Link href="/terms" prefetch={false}>Terms</Link>
         </span>
       </div>
     </footer>

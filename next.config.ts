@@ -11,6 +11,24 @@ const nextConfig: NextConfig = {
     root: path.resolve(import.meta.dirname || process.cwd()),
   },
 
+  experimental: {
+    /**
+     * Inline critical CSS into the HTML document instead of a blocking
+     * <link> stylesheet. Since this site uses Tailwind (atomic CSS),
+     * the resulting CSS is compact, making inlining a net win for FCP/LCP.
+     *
+     * Trade-off: first-time visitor wins vs. returning visitor cache miss.
+     * Appropriate here since this is a studio marketing site where first
+     * impressions matter most.
+     */
+    inlineCss: true,
+
+    /**
+     * cssChunking: true (default) merges CSS files to minimise HTTP round-trips.
+     */
+    cssChunking: true,
+  },
+
   images: {
     formats: ["image/avif", "image/webp"],
     // Cover common mobile, tablet, laptop, and desktop breakpoints

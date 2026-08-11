@@ -108,19 +108,31 @@ body.scroll-locked {
   border-width: 0;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar — dark theme matching the site palette */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #ffffff;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 4px;
+  background: #3f3f46;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #71717a;
+}
+
+/**
+ * content-visibility: auto — skips style/layout/paint for off-screen sections
+ * until they approach the viewport, significantly reducing initial main-thread
+ * work (contributes to TBT reduction).
+ * contain-intrinsic-size provides an estimated height so scrollbar position
+ * stays accurate before the browser paints the element.
+ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
 }
 
 @theme inline {

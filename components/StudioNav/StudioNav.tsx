@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
+import Link from "next/link";
 import FlowingMenu from "@/components/FlowingMenu/FlowingMenu";
 import { NAV_LINKS, SITE } from "@/lib/site-content";
 import styles from "./StudioNav.module.css";
@@ -28,6 +28,9 @@ export default function StudioNav({ visible = true }: Props) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  // useTransition marks the navigation as non-urgent, keeping the old UI
+  // interactive while Next.js fetches/renders the new route segment.
+  const [, startTransition] = useTransition();
 
   useEffect(() => {
     document.body.classList.toggle("scroll-locked", isMenuOpen);
@@ -46,7 +49,11 @@ export default function StudioNav({ visible = true }: Props) {
     e.preventDefault();
     setIsMenuOpen(false);
     if (link === pathname) return;
-    router.push(link);
+    // Wrap in startTransition so the current page stays interactive
+    // while the new route is being fetched/rendered.
+    startTransition(() => {
+      router.push(link);
+    });
   };
 
   return (
@@ -64,6 +71,7 @@ export default function StudioNav({ visible = true }: Props) {
           left: "var(--logo-offset)",
         }}
         aria-label="Vgen home"
+        prefetch={false}
       >
         Vgen
       </Link>

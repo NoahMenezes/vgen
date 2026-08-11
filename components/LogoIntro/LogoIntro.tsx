@@ -1,10 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense, lazy } from "react";
 import styles from "./LogoIntro.module.css";
 import HeroSection from "../HeroSection";
-import AboutSection from "../AboutSection";
-import ContactSection from "../ContactSection";
 import StudioNav from "@/components/StudioNav";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +10,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
+
+// Lazy-load sections that are below the fold — they are NOT needed for the
+// initial render and deferring them meaningfully reduces the JS parsed and
+// executed on the critical path.
+const AboutSection = lazy(() => import("../AboutSection"));
+const ContactSection = lazy(() => import("../ContactSection"));
 
 export default function LogoIntro() {
   const [isIntroDone, setIsIntroDone] = useState(false);
@@ -66,12 +70,18 @@ export default function LogoIntro() {
           <HeroSection isVisible={isIntroDone} />
         </div>
 
+        {/* Lazy Suspense wrappers — these sections are below the fold,
+            so we defer their JS parsing until the user is ready to scroll. */}
         <div id="transition-container" className="w-full relative">
-          <AboutSection />
+          <Suspense fallback={<div className="min-h-[200px] bg-[#0a0a0a]" />}>
+            <AboutSection />
+          </Suspense>
         </div>
 
         <div id="contact" className="w-full relative z-30">
-          <ContactSection />
+          <Suspense fallback={<div className="min-h-[100dvh] bg-black" />}>
+            <ContactSection />
+          </Suspense>
         </div>
       </main>
     </div>

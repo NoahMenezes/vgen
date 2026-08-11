@@ -3,9 +3,10 @@
 import React, { useEffect, useRef, useMemo, ReactNode, RefObject } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { registerGsapPlugins } from '@/lib/gsap-plugins';
 import './ScrollReveal.css';
 
-gsap.registerPlugin(ScrollTrigger);
+registerGsapPlugins();
 
 interface ScrollRevealProps {
   children: ReactNode;

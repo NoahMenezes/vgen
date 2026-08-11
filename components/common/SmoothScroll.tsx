@@ -5,6 +5,10 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
+import { registerGsapPlugins } from "@/lib/gsap-plugins";
+
+// Register GSAP plugins centrally — this is a no-op if already registered.
+registerGsapPlugins();
 import "./SmoothScroll.css";
 
 export default function SmoothScroll() {

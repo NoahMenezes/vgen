@@ -4,10 +4,9 @@ import React, { useRef, useEffect } from "react";
 import styles from "./AboutSection.module.css";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { registerGsapPlugins } from "@/lib/gsap-plugins";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+registerGsapPlugins();
 
 export default function AboutSection() {
   const containerRef = useRef<HTMLDivElement>(null);
