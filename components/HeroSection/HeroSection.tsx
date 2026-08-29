@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
@@ -12,6 +11,7 @@ import styles from "./HeroSection.module.css";
 import ScrollReveal from "./ScrollReveal";
 import TeamGrid from "@/components/TeamGrid";
 import { registerGsapPlugins } from "@/lib/gsap-plugins";
+import dynamic from "next/dynamic";
 
 const StormBackground = dynamic(() => import("./StormBackground"), {
   ssr: false,
@@ -287,7 +287,7 @@ export default function HeroSection({ isVisible = true }: { isVisible?: boolean 
 
   return (
     <div className={`${styles.heroWrapper} ${isVisible ? styles.visible : ""}`}>
-      {/* Three.js Storm Particles Background */}
+      {/* Lightweight HTML5 Canvas Particles */}
       {isVisible && <StormBackground />}
       {/* SECTION 1: Minimal Centered Landing */}
       <section
